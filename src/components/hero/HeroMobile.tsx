@@ -1,17 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
-import { campaign, getDailyTheme } from '../../config/campaign';
-import CampaignCountdown, { CountdownState } from './CampaignCountdown';
-import NavratriProgress from './NavratriProgress';
+import { campaign } from '../../config/campaign';
 
-type HeroMobileProps = {
-  countdown: CountdownState;
-};
-
-const HeroMobile: React.FC<HeroMobileProps> = ({ countdown }) => {
-  const dailyTheme = getDailyTheme();
-
+const HeroMobile: React.FC = () => {
   return (
     <section
       className="campaign-hero-mobile relative z-[60] overflow-hidden px-4 pb-6 pt-5 text-white md:hidden"
@@ -20,8 +12,6 @@ const HeroMobile: React.FC<HeroMobileProps> = ({ countdown }) => {
         ['--campaign-primary' as string]: campaign.accentColors.primary,
         ['--campaign-secondary' as string]: campaign.accentColors.secondary,
         ['--campaign-accent' as string]: campaign.accentColors.accent,
-        ['--campaign-daily-accent' as string]: dailyTheme.accent,
-        ['--campaign-daily-glow' as string]: dailyTheme.glow,
       }}
     >
       <img
@@ -130,10 +120,6 @@ const HeroMobile: React.FC<HeroMobileProps> = ({ countdown }) => {
             </button>
           )}
         </motion.div>
-
-        {campaign.showCountdown && <CampaignCountdown countdown={countdown} variant="mobile" />}
-
-        <NavratriProgress compact />
 
         {campaign.showTrustStrip && (
           <div className="flex flex-wrap gap-2">

@@ -13,44 +13,10 @@ import FoundersNote from '../components/FoundersNote';
 import CustomerTestimonials from '../components/CustomerTestimonials';
 import CampaignHero from '../components/hero/CampaignHero';
 import { BRAND_NAME } from '../config/brand';
-import { getCampaignCountdownTarget } from '../config/campaign';
-
-type CountdownState = {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-  isExpired: boolean;
-};
-
-const getCountdownState = (): CountdownState => {
-  const countdownTarget = getCampaignCountdownTarget();
-  const endTime = countdownTarget ? new Date(countdownTarget).getTime() : NaN;
-  const distance = endTime - Date.now();
-
-  if (!Number.isFinite(endTime) || distance <= 0) {
-    return {
-      days: 0,
-      hours: 0,
-      minutes: 0,
-      seconds: 0,
-      isExpired: true,
-    };
-  }
-
-  return {
-    days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((distance / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((distance / (1000 * 60)) % 60),
-    seconds: Math.floor((distance / 1000) % 60),
-    isExpired: false,
-  };
-};
 
 const Home: React.FC = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const [countdown, setCountdown] = useState<CountdownState>(() => getCountdownState());
 
   // Load products from local productData
   useEffect(() => {
@@ -64,17 +30,6 @@ const Home: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, []);
-
-  useEffect(() => {
-    const updateCountdown = () => {
-      setCountdown(getCountdownState());
-    };
-
-    updateCountdown();
-    const id = setInterval(updateCountdown, 1000);
-
-    return () => clearInterval(id);
   }, []);
 
   const containerVariants = {
@@ -104,7 +59,7 @@ const Home: React.FC = () => {
       {/* Floating Social Buttons */}
       <FloatingSocialButtons />
 
-      <CampaignHero countdown={countdown} />
+      <CampaignHero />
 
       {/* New Rotating Tagline Below Hero Images */}
       <RotatingTagline />

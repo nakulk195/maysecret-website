@@ -1,12 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { campaign, isCampaignVisible } from '../../config/campaign';
+import { campaign } from '../../config/campaign';
 import HeroDesktop from './HeroDesktop';
 import HeroMobile from './HeroMobile';
-import { CountdownState } from './CampaignCountdown';
-
-type CampaignHeroProps = {
-  countdown: CountdownState;
-};
 
 type Breakpoint = 'mobile' | 'tablet' | 'desktop';
 
@@ -26,7 +21,7 @@ const getBreakpoint = (): Breakpoint => {
   return 'desktop';
 };
 
-const CampaignHero: React.FC<CampaignHeroProps> = ({ countdown }) => {
+const CampaignHero: React.FC = () => {
   const [breakpoint, setBreakpoint] = useState<Breakpoint>(() => getBreakpoint());
 
   useEffect(() => {
@@ -62,15 +57,11 @@ const CampaignHero: React.FC<CampaignHeroProps> = ({ countdown }) => {
     };
   }, [selectedHeroImage]);
 
-  if (!isCampaignVisible()) {
-    return null;
-  }
-
   if (breakpoint === 'mobile') {
-    return <HeroMobile countdown={countdown} />;
+    return <HeroMobile />;
   }
 
-  return <HeroDesktop countdown={countdown} heroImage={selectedHeroImage} />;
+  return <HeroDesktop heroImage={selectedHeroImage} />;
 };
 
 export default CampaignHero;

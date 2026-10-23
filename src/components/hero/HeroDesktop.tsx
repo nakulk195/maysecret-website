@@ -1,18 +1,14 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
-import { campaign, getDailyTheme } from '../../config/campaign';
-import CampaignCountdown, { CountdownState } from './CampaignCountdown';
-import NavratriProgress from './NavratriProgress';
+import { campaign } from '../../config/campaign';
 
 type HeroDesktopProps = {
-  countdown: CountdownState;
   heroImage: string;
 };
 
-const HeroDesktop: React.FC<HeroDesktopProps> = ({ countdown, heroImage }) => {
+const HeroDesktop: React.FC<HeroDesktopProps> = ({ heroImage }) => {
   const [heroOffset, setHeroOffset] = useState({ x: 0, y: 0 });
-  const dailyTheme = getDailyTheme();
 
   const handleHeroPointerMove = (event: React.PointerEvent<HTMLElement>) => {
     if (window.matchMedia('(max-width: 1023px)').matches) {
@@ -39,8 +35,6 @@ const HeroDesktop: React.FC<HeroDesktopProps> = ({ countdown, heroImage }) => {
         ['--campaign-primary' as string]: campaign.accentColors.primary,
         ['--campaign-secondary' as string]: campaign.accentColors.secondary,
         ['--campaign-accent' as string]: campaign.accentColors.accent,
-        ['--campaign-daily-accent' as string]: dailyTheme.accent,
-        ['--campaign-daily-glow' as string]: dailyTheme.glow,
       }}
     >
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -56,7 +50,7 @@ const HeroDesktop: React.FC<HeroDesktopProps> = ({ countdown, heroImage }) => {
               animate={{ x: [0, 22, 0], y: [0, -18, 0], opacity: [0.3, 0.52, 0.3] }}
               transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
               className="absolute left-[-10%] top-12 h-72 w-72 rounded-full blur-3xl"
-              style={{ backgroundColor: dailyTheme.glow }}
+              style={{ backgroundColor: campaign.accentColors.accent }}
             />
             <motion.div
               animate={{ x: [0, -18, 0], y: [0, 18, 0], opacity: [0.24, 0.44, 0.24] }}
@@ -147,10 +141,6 @@ const HeroDesktop: React.FC<HeroDesktopProps> = ({ countdown, heroImage }) => {
             ))}
           </motion.div>
 
-          {campaign.showCountdown && <CampaignCountdown countdown={countdown} />}
-          <div className="mt-3">
-            <NavratriProgress />
-          </div>
         </div>
 
         <div className="relative z-10 flex min-h-[440px] min-w-0 items-center justify-center lg:min-h-[560px]">

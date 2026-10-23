@@ -1,18 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { campaign, isCampaignVisible } from '../config/campaign';
+import React from 'react';
+import { campaign } from '../config/campaign';
 
 const AnnouncementBar: React.FC = () => {
-  const [visible, setVisible] = useState(() => isCampaignVisible());
-
-  useEffect(() => {
-    const updateVisibility = () => setVisible(isCampaignVisible());
-    const intervalId = window.setInterval(updateVisibility, 60_000);
-
-    updateVisibility();
-    return () => window.clearInterval(intervalId);
-  }, []);
-
-  if (!visible || !campaign.showAnnouncementBar) {
+  if (!campaign.showAnnouncementBar) {
     return null;
   }
 

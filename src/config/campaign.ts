@@ -5,12 +5,7 @@ import mobileProductImage from '../assets/images/4.png';
 import { products } from '../utils/productData';
 import { calculateDiscountPercentage, calculateSavingsAmount } from '../utils/pricing';
 
-export const CAMPAIGN_TIME_ZONE = 'Asia/Kolkata';
-export const NAVRATRI_CAMPAIGN_START = '2026-10-11T00:00:00+05:30';
-export const NAVRATRI_CAMPAIGN_END = '2026-10-20T23:59:59+05:30';
-
-export type CampaignState = 'upcoming' | 'active' | 'dussehra' | 'ended';
-export type CampaignTheme = 'navratri';
+export type CampaignTheme = 'glow-edit';
 export type CampaignMediaType = 'image';
 
 export type CampaignCTA = {
@@ -25,82 +20,6 @@ export type CampaignColors = {
   deep: string;
   soft: string;
 };
-
-export type NavratriDailyTheme = {
-  day: number;
-  name: string;
-  accent: string;
-  glow: string;
-};
-
-export const navratriDailyThemes: NavratriDailyTheme[] = [
-  { day: 1, name: 'Yellow', accent: '#F6C453', glow: 'rgba(246, 196, 83, 0.34)' },
-  { day: 2, name: 'Green', accent: '#65B87A', glow: 'rgba(101, 184, 122, 0.32)' },
-  { day: 3, name: 'Grey', accent: '#B8BDC8', glow: 'rgba(184, 189, 200, 0.28)' },
-  { day: 4, name: 'Orange', accent: '#E78B49', glow: 'rgba(231, 139, 73, 0.34)' },
-  { day: 5, name: 'White', accent: '#F7F2EA', glow: 'rgba(247, 242, 234, 0.26)' },
-  { day: 6, name: 'Red', accent: '#C94A5D', glow: 'rgba(201, 74, 93, 0.34)' },
-  { day: 7, name: 'Royal Blue', accent: '#5E79C9', glow: 'rgba(94, 121, 201, 0.32)' },
-  { day: 8, name: 'Pink', accent: '#D97CA6', glow: 'rgba(217, 124, 166, 0.34)' },
-  { day: 9, name: 'Purple', accent: '#8E6BB8', glow: 'rgba(142, 107, 184, 0.34)' },
-  { day: 10, name: 'Dussehra Gold', accent: '#D6A94D', glow: 'rgba(214, 169, 77, 0.38)' },
-];
-
-const indiaDateFormatter = new Intl.DateTimeFormat('en-US', {
-  timeZone: CAMPAIGN_TIME_ZONE,
-  year: 'numeric',
-  month: 'numeric',
-  day: 'numeric',
-});
-
-const campaignStartTime = new Date(NAVRATRI_CAMPAIGN_START).getTime();
-const campaignEndTime = new Date(NAVRATRI_CAMPAIGN_END).getTime();
-const campaignStartCalendarDay = Date.UTC(2026, 9, 11);
-
-const getIndiaCalendarDay = (now: Date): number => {
-  const dateParts = indiaDateFormatter.formatToParts(now).reduce<Record<string, string>>((result, part) => {
-    if (part.type !== 'literal') result[part.type] = part.value;
-    return result;
-  }, {});
-
-  return Date.UTC(Number(dateParts.year), Number(dateParts.month) - 1, Number(dateParts.day));
-};
-
-export const getCampaignState = (now = new Date()): CampaignState => {
-  const currentTime = now.getTime();
-  if (currentTime < campaignStartTime) return 'upcoming';
-  if (currentTime > campaignEndTime) return 'ended';
-
-  const dayOffset = getIndiaCalendarDay(now) - campaignStartCalendarDay;
-  return dayOffset >= 9 ? 'dussehra' : 'active';
-};
-
-export const getCampaignDay = (now = new Date()): number | null => {
-  const campaignState = getCampaignState(now);
-  if (campaignState === 'upcoming' || campaignState === 'ended') return null;
-
-  const day = Math.floor((getIndiaCalendarDay(now) - campaignStartCalendarDay) / 86_400_000) + 1;
-  return Math.min(Math.max(day, 1), navratriDailyThemes.length);
-};
-
-export const getDailyTheme = (day = getCampaignDay()): NavratriDailyTheme =>
-  navratriDailyThemes.find((theme) => theme.day === day) ?? navratriDailyThemes[0];
-
-export const getCampaignCountdownTarget = (now = new Date()): string | null => {
-  const campaignState = getCampaignState(now);
-  if (campaignState === 'upcoming') return NAVRATRI_CAMPAIGN_START;
-  if (campaignState === 'active' || campaignState === 'dussehra') return NAVRATRI_CAMPAIGN_END;
-  return null;
-};
-
-export const getCampaignCountdownTitle = (now = new Date()): string => {
-  const campaignState = getCampaignState(now);
-  if (campaignState === 'upcoming') return 'Navratri Glow Begins In';
-  if (campaignState === 'dussehra') return 'Dussehra Glow Sale Ends In';
-  return 'Navratri Glow Sale Ends In';
-};
-
-export const isCampaignVisible = (now = new Date()): boolean => getCampaignState(now) !== 'ended';
 
 const glowCombo = products.find((product) => product.id === 3);
 const maxDiscount = Math.max(
@@ -145,7 +64,6 @@ export type CampaignConfig = {
   offerChips: string[];
   trustPoints: string[];
   showAnnouncementBar: boolean;
-  showCountdown: boolean;
   showOfferBadge: boolean;
   showFloatingComboCard: boolean;
   showTrustStrip: boolean;
@@ -158,12 +76,12 @@ export type CampaignConfig = {
 };
 
 export const campaign: CampaignConfig = {
-  campaignName: 'MaySecret Navratri Glow',
-  campaignLabel: 'MaySecret • Navratri Glow',
-  campaignTheme: 'navratri',
-  heading: 'Navratri Glow',
-  subHeading: '9 Nights. 1 Radiant You.',
-  description: 'Celebrate every night with Korean-inspired skincare made for your festive glow.',
+  campaignName: 'MaySecret The Glow Edit',
+  campaignLabel: 'MaySecret • The Glow Edit',
+  campaignTheme: 'glow-edit',
+  heading: 'Your Glow. Your Ritual.',
+  subHeading: 'Everyday Radiance, Inspired by Korean Skincare.',
+  description: 'Discover thoughtful skincare essentials designed to make your daily routine feel special.',
   accentColors: {
     primary: '#741B38',
     secondary: '#3A0B19',
@@ -186,10 +104,10 @@ export const campaign: CampaignConfig = {
   heroMediaType: 'image',
   heroMediaAlt: 'MaySecret Rice Brightening Serum and Sunscreen Spray in a premium festive skincare composition',
   offerPercentage: maxDiscount,
-  announcementText: `9 Nights of Glow • Up to ${maxDiscount}% Off • Combo Packs from ₹899 • Free Shipping • Cash on Delivery`,
-  primaryCTA: { label: 'Shop Navratri Glow', href: '/shop' },
+  announcementText: `MaySecret Festive Glow • Up to ${maxDiscount}% Off • Combo Packs from ₹899 • Free Shipping • Cash on Delivery`,
+  primaryCTA: { label: 'Shop Skincare', href: '/shop' },
   secondaryCTA: { label: 'Explore Glow Combos', href: '/shop?category=combo' },
-  featuredComboName: 'Navratri Glow Combo',
+  featuredComboName: 'Glow Combo Pack',
   featuredComboPrice: glowComboPrice,
   featuredComboOriginalPrice: glowComboOriginalPrice,
   featuredComboSavings: glowComboSavings === null ? '' : `Save ${formatCurrency(glowComboSavings)}`,
@@ -199,7 +117,6 @@ export const campaign: CampaignConfig = {
   offerChips: [`Up to ${maxDiscount}% Off`, 'Combo Packs from ₹899', 'Free Shipping', 'Cash on Delivery'],
   trustPoints: ['Korean Inspired', 'Premium Ingredients', 'Cruelty Free', 'Customer Favourite'],
   showAnnouncementBar: true,
-  showCountdown: true,
   showOfferBadge: true,
   showFloatingComboCard: true,
   showTrustStrip: true,

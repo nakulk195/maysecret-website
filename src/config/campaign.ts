@@ -1,11 +1,10 @@
-import desktopProductImage from '../assets/images/1.png';
-import desktopBackgroundImage from '../assets/images/2.png';
-import mobileBackgroundImage from '../assets/images/3.png';
-import mobileProductImage from '../assets/images/4.png';
+import diwaliProductImage from '../assets/images/diwali/diwali-combo-hero.png';
+import diwaliDesktopBackgroundImage from '../assets/images/diwali/diwali-bg-desktop.png';
+import diwaliMobileBackgroundImage from '../assets/images/diwali/diwali-bg-mobile.png';
 import { products } from '../utils/productData';
 import { calculateDiscountPercentage, calculateSavingsAmount } from '../utils/pricing';
 
-export type CampaignTheme = 'glow-edit';
+export type CampaignTheme = 'diwali';
 export type CampaignMediaType = 'image';
 
 export type CampaignCTA = {
@@ -76,37 +75,37 @@ export type CampaignConfig = {
 };
 
 export const campaign: CampaignConfig = {
-  campaignName: 'MaySecret The Glow Edit',
-  campaignLabel: 'MaySecret • The Glow Edit',
-  campaignTheme: 'glow-edit',
-  heading: 'Your Glow. Your Ritual.',
-  subHeading: 'Everyday Radiance, Inspired by Korean Skincare.',
-  description: 'Discover thoughtful skincare essentials designed to make your daily routine feel special.',
+  campaignName: 'MaySecret The Diwali Glow Edit',
+  campaignLabel: 'MaySecret • The Diwali Glow Edit',
+  campaignTheme: 'diwali',
+  heading: 'Light Up Your Glow',
+  subHeading: 'Celebrate the Festival of Lights.',
+  description: 'Discover Korean-inspired skincare essentials made to bring a little more glow to your everyday routine.',
   accentColors: {
-    primary: '#741B38',
-    secondary: '#3A0B19',
-    accent: '#D6A94D',
-    deep: '#10070B',
-    soft: '#F8E8C4',
+    primary: '#501B32',
+    secondary: '#32143C',
+    accent: '#C9A45E',
+    deep: '#24102D',
+    soft: '#FFF9F2',
   },
   gradientColors: {
-    hero: 'radial-gradient(circle at 76% 44%, rgba(125, 27, 59, 0.82), transparent 33%), linear-gradient(122deg, #10070B 0%, #2B0A19 48%, #12070B 100%)',
-    announcement: 'linear-gradient(90deg, #19080E 0%, #6D1738 50%, #19080E 100%)',
+    hero: 'linear-gradient(122deg, #24102D 0%, #32143C 52%, #24102D 100%)',
+    announcement: 'linear-gradient(90deg, #24102D 0%, #501B32 50%, #24102D 100%)',
   },
-  heroDesktopImage: desktopProductImage,
-  heroTabletImage: desktopProductImage,
-  heroMobileImage: mobileProductImage,
-  heroDesktopBackgroundImage: desktopBackgroundImage,
-  heroMobileBackgroundImage: mobileBackgroundImage,
-  featuredPromoMedia: mobileProductImage,
+  heroDesktopImage: diwaliProductImage,
+  heroTabletImage: diwaliProductImage,
+  heroMobileImage: diwaliProductImage,
+  heroDesktopBackgroundImage: diwaliDesktopBackgroundImage,
+  heroMobileBackgroundImage: diwaliMobileBackgroundImage,
+  featuredPromoMedia: diwaliProductImage,
   heroImageFit: 'contain',
   heroImagePosition: 'center',
   heroMediaType: 'image',
-  heroMediaAlt: 'MaySecret Rice Brightening Serum and Sunscreen Spray in a premium festive skincare composition',
+  heroMediaAlt: 'MaySecret Sunscreen Spray and Rice Brightening Serum in a Diwali skincare composition',
   offerPercentage: maxDiscount,
-  announcementText: `MaySecret Festive Glow • Up to ${maxDiscount}% Off • Combo Packs from ₹899 • Free Shipping • Cash on Delivery`,
-  primaryCTA: { label: 'Shop Skincare', href: '/shop' },
-  secondaryCTA: { label: 'Explore Glow Combos', href: '/shop?category=combo' },
+  announcementText: 'The Diwali Glow Edit ✦ Discover Your Festive Skincare ✦ Free Shipping',
+  primaryCTA: { label: 'Shop Diwali Glow', href: '/shop' },
+  secondaryCTA: { label: 'Explore Glow Combos', href: '#diwali-glow-combos' },
   featuredComboName: 'Glow Combo Pack',
   featuredComboPrice: glowComboPrice,
   featuredComboOriginalPrice: glowComboOriginalPrice,
@@ -117,7 +116,7 @@ export const campaign: CampaignConfig = {
   offerChips: [`Up to ${maxDiscount}% Off`, 'Combo Packs from ₹899', 'Free Shipping', 'Cash on Delivery'],
   trustPoints: ['Korean Inspired', 'Premium Ingredients', 'Cruelty Free', 'Customer Favourite'],
   showAnnouncementBar: true,
-  showOfferBadge: true,
+  showOfferBadge: false,
   showFloatingComboCard: true,
   showTrustStrip: true,
   showSecondaryCTA: true,
@@ -125,5 +124,5 @@ export const campaign: CampaignConfig = {
   showSavings: true,
   showOriginalPrice: true,
   showPriceCard: true,
-  backgroundEffects: { glow: true },
+  backgroundEffects: { glow: false },
 };

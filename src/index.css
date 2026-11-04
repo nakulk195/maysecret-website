@@ -681,7 +681,7 @@ h1, h2, h3, h4, h5, h6 {
   display: none;
 }
 
-/* The Glow Edit: permanent festive accents over the existing premium skincare photography. */
+/* The Diwali Glow Edit: supplied plum-and-gold artwork remains visible behind the campaign content. */
 .campaign-hero-background {
   opacity: 1;
   filter: none;
@@ -743,6 +743,58 @@ h1, h2, h3, h4, h5, h6 {
   background:
     radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--campaign-accent) 30%, transparent), transparent 42%),
     radial-gradient(circle at 70% 60%, rgba(139, 41, 79, 0.2), transparent 44%);
+}
+
+.diwali-combo-collection {
+  background:
+    radial-gradient(circle at 8% 0%, rgba(201, 164, 94, 0.18), transparent 26%),
+    radial-gradient(circle at 92% 100%, rgba(80, 27, 50, 0.12), transparent 28%),
+    linear-gradient(135deg, #fff9f2 0%, #fffdf9 46%, #f8edf0 100%);
+}
+
+.diwali-combo-ornament {
+  position: absolute;
+  width: 18rem;
+  height: 18rem;
+  border: 1px solid rgba(201, 164, 94, 0.22);
+  border-radius: 999px;
+  background:
+    repeating-radial-gradient(circle at center, transparent 0 20px, rgba(201, 164, 94, 0.08) 21px 22px, transparent 23px 40px);
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.diwali-combo-ornament-left {
+  top: -9rem;
+  left: -8rem;
+}
+
+.diwali-combo-ornament-right {
+  right: -8rem;
+  bottom: -10rem;
+}
+
+.diwali-combo-product-card {
+  border-color: rgba(201, 164, 94, 0.46) !important;
+  background: linear-gradient(160deg, #fffdf9 0%, #fff7ed 100%) !important;
+  box-shadow: 0 14px 34px rgba(36, 16, 45, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+
+.diwali-combo-product-card:hover {
+  border-color: rgba(201, 164, 94, 0.85) !important;
+  box-shadow: 0 20px 44px rgba(80, 27, 50, 0.16), 0 0 0 1px rgba(201, 164, 94, 0.14) !important;
+}
+
+.diwali-combo-product-card [class*='bg-rose-600'] {
+  background-color: #501b32;
+}
+
+.diwali-combo-product-card [class*='bg-amber-50'] {
+  background-color: #fff3d8;
+}
+
+.diwali-combo-product-card [class*='text-amber-800'] {
+  color: #6f3f20;
 }
 
 @media (max-width: 640px) {

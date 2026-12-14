@@ -1,12 +1,12 @@
 import { campaign } from './campaign';
 
-describe('The Diwali Glow Edit campaign configuration', () => {
-  it('uses the Diwali skincare copy and retains dynamic product-derived offers', () => {
-    expect(campaign.campaignLabel).toBe('MaySecret • The Diwali Glow Edit');
-    expect(campaign.heading).toBe('Light Up Your Glow');
-    expect(campaign.primaryCTA.label).toBe('Shop Diwali Glow');
-    expect(campaign.secondaryCTA.href).toBe('#diwali-glow-combos');
-    expect(campaign.announcementText).toBe('The Diwali Glow Edit ✦ Discover Your Festive Skincare ✦ Free Shipping');
+describe('The Christmas Glow Edit campaign configuration', () => {
+  it('uses the Christmas skincare copy and retains dynamic product-derived offers', () => {
+    expect(campaign.campaignLabel).toBe('MaySecret Presents • The Christmas Glow Edit');
+    expect(campaign.heading).toBe('Unwrap Your Glow.');
+    expect(campaign.primaryCTA.label).toBe('Shop Christmas Offers');
+    expect(campaign.secondaryCTA.href).toBe('/shop');
+    expect(campaign.announcementText).toBe('The Christmas Glow Edit ✦ Festive Skincare Offers ✦ Free Shipping');
     expect(campaign.announcementText).not.toMatch(/begins|ends|limited time/i);
     expect(campaign.offerPercentage).toBe(55);
     expect(campaign.featuredComboPrice).toBe('₹1,149');

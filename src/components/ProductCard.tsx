@@ -105,7 +105,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, className = '' }) =>
       onMouseLeave={() => setIsHovered(false)}
     >
       <Link to={`/product/${product.id}`} onClick={handleProductClick} className="block">
-        <div className="relative overflow-hidden h-32 min-[390px]:h-36 sm:h-40 md:h-52 w-full bg-gray-50 flex items-center justify-center">
+        <div className="product-card-image relative overflow-hidden h-32 min-[390px]:h-36 sm:h-40 md:h-52 w-full bg-gray-50 flex items-center justify-center">
           {/* Loading placeholder */}
           {!imageLoaded && (
             <div className="absolute inset-0 bg-gradient-to-br from-gray-100 via-gray-50 to-white animate-pulse" />
@@ -184,10 +184,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, className = '' }) =>
       </Link>
 
       {/* Product Info */}
-      <div className="p-3 sm:p-5 flex flex-1 flex-col">
+      <div className="product-card-content p-3 sm:p-5 flex flex-1 flex-col">
         <div className="flex-1">
           {/* Product Name with ellipsis */}
-          <h3 className="min-h-[2.5rem] text-[13px] sm:text-base font-semibold text-gray-900 mb-2 line-clamp-2 overflow-hidden" 
+          <h3 className="product-card-title min-h-[2.5rem] text-[13px] sm:text-base font-semibold text-gray-900 mb-2 line-clamp-2 overflow-hidden"
               style={{ 
                 display: '-webkit-box',
                 WebkitLineClamp: 2,
@@ -209,7 +209,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, className = '' }) =>
           )}
           
           {/* Rating and Reviews */}
-          <div className="flex items-center gap-1.5 mb-2 sm:gap-2 sm:mb-3">
+          <div className="product-card-rating flex items-center gap-1.5 mb-2 sm:gap-2 sm:mb-3">
             <div className="flex items-center bg-amber-50 rounded-full px-2 py-1">
               <Star className="h-4 w-4 text-yellow-400 fill-current" />
               <span className="text-xs text-gray-700 ml-1 font-medium">
@@ -222,7 +222,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, className = '' }) =>
           </div>
           
           {/* Price */}
-          <div className="mb-3">
+          <div className="product-card-price mb-3">
             <div className="flex items-baseline gap-1.5 flex-wrap sm:gap-3">
               <span className="text-base font-bold text-gray-900 sm:text-lg">
                 ₹{product.price.toLocaleString()}
@@ -241,15 +241,15 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, className = '' }) =>
                 SAVE ₹{savingsAmount.toLocaleString()}
               </motion.div>
             )}
-            <p className="mt-1 hidden text-xs font-medium text-gray-500 min-[390px]:block">
+            <p className="product-card-tax mt-1 hidden text-xs font-medium text-gray-500 min-[390px]:block">
               Inclusive all taxes
             </p>
           </div>
         </div>
         
         {/* Stock Status and Add to Cart */}
-        <div className="mt-auto pt-3 border-t border-gray-100">
-          <span className={`mb-2 inline-flex text-[10px] px-2 py-1 rounded-full sm:text-xs ${
+        <div className="product-card-actions mt-auto pt-3 border-t border-gray-100">
+          <span className={`product-card-stock mb-2 inline-flex text-[10px] px-2 py-1 rounded-full sm:text-xs ${
             product.stock > 0 
               ? 'bg-green-100 text-green-700' 
               : 'bg-red-100 text-red-700'

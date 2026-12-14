@@ -10,7 +10,7 @@ const AnnouncementBar: React.FC = () => {
 
   return (
     <div
-      className="campaign-announcement-bar sticky top-0 z-50 h-10 w-full overflow-hidden border-b border-[#E2C58A]/35 bg-[#24102D]/95 text-[#FFF9F2] shadow-[0_4px_22px_rgba(201,164,94,0.16)] backdrop-blur-md md:h-11"
+      className="campaign-announcement-bar sticky top-0 z-50 h-10 w-full overflow-hidden border-b border-[#D8B66D]/35 bg-[#0B1F2A]/95 text-[#FFF8EE] shadow-[0_4px_22px_rgba(216,182,109,0.16)] backdrop-blur-md md:h-11"
       style={{ backgroundImage: campaign.gradientColors.announcement }}
     >
       <div className="campaign-announcement-shimmer" aria-hidden="true" />
@@ -18,7 +18,7 @@ const AnnouncementBar: React.FC = () => {
         {repeatedAnnouncement.map((message, index) => (
           <span
             key={`${message}-${index}`}
-            className="mx-8 text-xs font-semibold uppercase tracking-[0.2em] text-[#E2C58A] md:text-sm"
+            className="mx-8 text-xs font-semibold uppercase tracking-[0.2em] text-[#F2D79A] md:text-sm"
           >
             {message}
           </span>

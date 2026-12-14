@@ -54,10 +54,6 @@ const Home: React.FC = () => {
     },
   };
 
-  const diwaliComboProducts = [3, 5, 4]
-    .map((id) => products.find((product) => product.id === id && product.category === 'combo'))
-    .filter((product): product is Product => product !== undefined);
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-white to-cream-100 font-['Inter',sans-serif]">
       {/* Floating Social Buttons */}
@@ -65,50 +61,8 @@ const Home: React.FC = () => {
 
       <CampaignHero />
 
-      {/* New Rotating Tagline Below Hero Images */}
-      <RotatingTagline />
-
-      <section id="diwali-glow-combos" className="diwali-combo-collection relative overflow-hidden px-4 py-12 md:py-16 lg:py-20">
-        <div className="diwali-combo-ornament diwali-combo-ornament-left" aria-hidden="true" />
-        <div className="diwali-combo-ornament diwali-combo-ornament-right" aria-hidden="true" />
-        <div className="relative mx-auto max-w-7xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55 }}
-            className="mx-auto mb-8 max-w-2xl text-center md:mb-12"
-          >
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#C9A45E]/45 bg-[#FFF9F2]/80 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#501B32] shadow-sm">
-              <Sparkles className="h-3.5 w-3.5 text-[#C9A45E]" />
-              The Diwali Glow Edit
-            </div>
-            <h2 className="text-3xl font-bold tracking-tight text-[#24102D] md:text-4xl">
-              Your Diwali Glow Combos
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#5A4254] md:text-base">
-              Your favourite skincare essentials, together in one routine.
-            </p>
-          </motion.div>
-
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.16 }}
-            className="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 md:gap-6 lg:grid-cols-3"
-          >
-            {diwaliComboProducts.map((product) => (
-              <motion.div key={product.id} variants={itemVariants} className="h-full">
-                <ProductCard product={product} className="diwali-combo-product-card" />
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
       {/* Featured Products */}
-      <section className="py-6 md:py-8 px-4 bg-gradient-to-br from-pink-50 to-white">
+      <section className="py-8 md:py-12 px-4 bg-gradient-to-br from-pink-50 to-white">
         <div className="max-w-7xl mx-auto">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -158,7 +112,9 @@ const Home: React.FC = () => {
                 }}
               >
                 <ProductCard 
-                  product={product}                />
+                  product={product}
+                  className="featured-product-card"
+                />
               </motion.div>
             ))}
             
@@ -253,6 +209,8 @@ const Home: React.FC = () => {
           )}
         </div>
       </section>
+
+      <RotatingTagline />
 
       <FoundersNote />
 

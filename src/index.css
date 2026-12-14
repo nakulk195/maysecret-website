@@ -681,7 +681,7 @@ h1, h2, h3, h4, h5, h6 {
   display: none;
 }
 
-/* The Diwali Glow Edit: supplied plum-and-gold artwork remains visible behind the campaign content. */
+/* The Christmas Glow Edit: supplied winter artwork remains visible behind the campaign content. */
 .campaign-hero-background {
   opacity: 1;
   filter: none;
@@ -690,7 +690,16 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .campaign-hero::after {
-  background: transparent;
+  background: linear-gradient(90deg, rgba(4, 18, 28, 0.62) 0%, rgba(4, 18, 28, 0.36) 43%, rgba(4, 18, 28, 0.08) 74%, rgba(4, 18, 28, 0.18) 100%);
+}
+
+.campaign-hero-copy {
+  border: 1px solid color-mix(in srgb, var(--campaign-accent) 36%, transparent);
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, rgba(5, 20, 31, 0.86), rgba(11, 31, 42, 0.66));
+  box-shadow: 0 20px 52px rgba(4, 18, 28, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  backdrop-filter: blur(10px);
 }
 
 .campaign-discount-badge {
@@ -718,7 +727,16 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .campaign-hero-mobile::after {
-  background: transparent;
+  background: linear-gradient(180deg, rgba(4, 18, 28, 0.26) 0%, rgba(4, 18, 28, 0.08) 38%, rgba(4, 18, 28, 0.42) 100%);
+}
+
+.campaign-mobile-copy {
+  border: 1px solid color-mix(in srgb, var(--campaign-accent) 32%, transparent);
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, rgba(5, 20, 31, 0.82), rgba(11, 31, 42, 0.58));
+  box-shadow: 0 14px 38px rgba(4, 18, 28, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  padding: 0.9rem;
+  backdrop-filter: blur(8px);
 }
 
 .campaign-mobile-bg {
@@ -745,56 +763,120 @@ h1, h2, h3, h4, h5, h6 {
     radial-gradient(circle at 70% 60%, rgba(139, 41, 79, 0.2), transparent 44%);
 }
 
-.diwali-combo-collection {
+.christmas-combo-collection {
   background:
-    radial-gradient(circle at 8% 0%, rgba(201, 164, 94, 0.18), transparent 26%),
-    radial-gradient(circle at 92% 100%, rgba(80, 27, 50, 0.12), transparent 28%),
-    linear-gradient(135deg, #fff9f2 0%, #fffdf9 46%, #f8edf0 100%);
+    radial-gradient(circle at 8% 0%, rgba(216, 182, 109, 0.2), transparent 26%),
+    radial-gradient(circle at 92% 100%, rgba(139, 30, 45, 0.12), transparent 28%),
+    linear-gradient(135deg, #f7fbfc 0%, #fffdf8 46%, #eef5f5 100%);
 }
 
-.diwali-combo-ornament {
+.christmas-combo-ornament {
   position: absolute;
   width: 18rem;
   height: 18rem;
-  border: 1px solid rgba(201, 164, 94, 0.22);
+  border: 1px solid rgba(216, 182, 109, 0.26);
   border-radius: 999px;
   background:
-    repeating-radial-gradient(circle at center, transparent 0 20px, rgba(201, 164, 94, 0.08) 21px 22px, transparent 23px 40px);
+    repeating-radial-gradient(circle at center, transparent 0 20px, rgba(216, 182, 109, 0.1) 21px 22px, transparent 23px 40px);
   opacity: 0.62;
   pointer-events: none;
 }
 
-.diwali-combo-ornament-left {
+.christmas-combo-ornament-left {
   top: -9rem;
   left: -8rem;
 }
 
-.diwali-combo-ornament-right {
+.christmas-combo-ornament-right {
   right: -8rem;
   bottom: -10rem;
 }
 
-.diwali-combo-product-card {
-  border-color: rgba(201, 164, 94, 0.46) !important;
-  background: linear-gradient(160deg, #fffdf9 0%, #fff7ed 100%) !important;
-  box-shadow: 0 14px 34px rgba(36, 16, 45, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+.christmas-combo-product-card {
+  border-color: rgba(216, 182, 109, 0.5) !important;
+  background: linear-gradient(160deg, #fffefa 0%, #f4faf9 100%) !important;
+  box-shadow: 0 14px 34px rgba(11, 31, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
 }
 
-.diwali-combo-product-card:hover {
-  border-color: rgba(201, 164, 94, 0.85) !important;
-  box-shadow: 0 20px 44px rgba(80, 27, 50, 0.16), 0 0 0 1px rgba(201, 164, 94, 0.14) !important;
+.christmas-combo-product-card:hover {
+  border-color: rgba(216, 182, 109, 0.9) !important;
+  box-shadow: 0 20px 44px rgba(11, 31, 42, 0.16), 0 0 0 1px rgba(216, 182, 109, 0.16) !important;
 }
 
-.diwali-combo-product-card [class*='bg-rose-600'] {
-  background-color: #501b32;
+.christmas-combo-product-card [class*='bg-rose-600'] {
+  background-color: #8b1e2d;
 }
 
-.diwali-combo-product-card [class*='bg-amber-50'] {
-  background-color: #fff3d8;
+.christmas-combo-product-card [class*='bg-amber-50'] {
+  background-color: #fff4d8;
 }
 
-.diwali-combo-product-card [class*='text-amber-800'] {
-  color: #6f3f20;
+.christmas-combo-product-card [class*='text-amber-800'] {
+  color: #69491c;
+}
+
+/* Homepage feature cards prioritise the product itself while keeping live prices intact. */
+.featured-product-card .product-card-image {
+  height: clamp(12.5rem, 28vw, 19.5rem);
+  padding: 0.45rem;
+}
+
+.featured-product-card .product-card-image img {
+  width: 108%;
+  height: 108%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+
+.featured-product-card .product-card-content {
+  padding: 0.7rem;
+}
+
+.featured-product-card .product-card-title {
+  min-height: 2.15rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+  line-height: 1.1rem;
+}
+
+.featured-product-card .product-card-rating,
+.featured-product-card .product-card-tax,
+.featured-product-card .product-card-stock {
+  display: none;
+}
+
+.featured-product-card .product-card-price {
+  margin-bottom: 0.35rem;
+}
+
+.featured-product-card .product-card-price > div > span:first-child {
+  font-size: 1rem;
+}
+
+.featured-product-card .product-card-price [class*='bg-[#E53935]'] {
+  min-height: 23px;
+  margin-top: 0.3rem;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.58rem;
+}
+
+.featured-product-card .product-card-actions {
+  padding-top: 0.5rem;
+}
+
+.featured-product-card .product-card-actions a {
+  min-height: 36px;
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+  font-size: 0.7rem;
+}
+
+@media (min-width: 640px) {
+  .featured-product-card .product-card-content { padding: 0.9rem; }
+  .featured-product-card .product-card-title { font-size: 0.9rem; line-height: 1.25rem; }
+  .featured-product-card .product-card-price > div > span:first-child { font-size: 1.1rem; }
+  .featured-product-card .product-card-actions a { min-height: 40px; font-size: 0.8rem; }
 }
 
 @media (max-width: 640px) {
@@ -809,4 +891,355 @@ h1, h2, h3, h4, h5, h6 {
     min-height: 230px;
   }
 
+}
+
+/* Editorial Christmas hero: the artwork remains the atmosphere, while the product is staged as the focal point. */
+.campaign-editorial-hero::after {
+  background:
+    linear-gradient(90deg, rgba(6, 19, 31, 0.9) 0%, rgba(6, 19, 31, 0.68) 38%, rgba(6, 19, 31, 0.16) 72%, rgba(6, 19, 31, 0.08) 100%),
+    linear-gradient(180deg, rgba(6, 19, 31, 0.08), rgba(6, 19, 31, 0.34));
+}
+
+.campaign-snowfall {
+  position: absolute;
+  inset: -24px 0 0;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.8) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 54% 12%, rgba(255, 255, 255, 0.65) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 83% 36%, rgba(255, 249, 241, 0.85) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 29% 72%, rgba(255, 255, 255, 0.58) 0 1.2px, transparent 2px);
+  background-size: 150px 160px, 230px 240px, 190px 210px, 290px 280px;
+  opacity: 0.72;
+  pointer-events: none;
+  animation: campaign-snow-drift 18s linear infinite;
+}
+
+.campaign-editorial-copy {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  padding: 2.2rem 0 2.2rem 1.5rem;
+  backdrop-filter: none;
+}
+
+.campaign-editorial-copy::before {
+  position: absolute;
+  top: 1.7rem;
+  bottom: 1.7rem;
+  left: 0;
+  width: 2px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, transparent, var(--campaign-accent) 16%, var(--campaign-accent) 84%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--campaign-accent) 48%, transparent);
+  content: '';
+}
+
+.campaign-editorial-kicker,
+.campaign-mobile-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.2rem;
+  color: #f4daa0;
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.campaign-editorial-title {
+  max-width: 7ch;
+  margin: 0;
+  color: #fff9f1;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(4rem, 6.2vw, 6.6rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.86;
+  text-shadow: 0 10px 34px rgba(2, 9, 15, 0.45);
+}
+
+.campaign-editorial-subheading {
+  max-width: 28rem;
+  margin: 1.45rem 0 0;
+  color: #f2d79a;
+  font-size: clamp(1.12rem, 1.8vw, 1.45rem);
+  font-weight: 650;
+  line-height: 1.32;
+}
+
+.campaign-editorial-description {
+  max-width: 31rem;
+  margin: 1rem 0 1.75rem;
+  color: rgba(255, 249, 241, 0.9);
+  font-size: 1rem;
+  line-height: 1.72;
+}
+
+.campaign-editorial-primary,
+.campaign-editorial-secondary,
+.campaign-mobile-primary,
+.campaign-mobile-secondary {
+  display: inline-flex;
+  min-height: 3.15rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  padding: 0.78rem 1.35rem;
+  font-size: 0.75rem;
+  font-weight: 850;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: transform 220ms ease, background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.campaign-editorial-primary,
+.campaign-mobile-primary {
+  border: 1px solid #fff9f1;
+  background: #fff9f1;
+  color: #102c27;
+  box-shadow: 0 12px 28px rgba(3, 13, 21, 0.3);
+}
+
+.campaign-editorial-primary:hover,
+.campaign-mobile-primary:hover {
+  background: #f2d79a;
+  box-shadow: 0 16px 34px rgba(3, 13, 21, 0.42);
+  transform: translateY(-2px);
+}
+
+.campaign-editorial-secondary,
+.campaign-mobile-secondary {
+  border: 1px solid rgba(242, 215, 154, 0.68);
+  background: rgba(7, 28, 37, 0.32);
+  color: #fff9f1;
+}
+
+.campaign-editorial-secondary:hover,
+.campaign-mobile-secondary:hover {
+  border-color: #f2d79a;
+  background: rgba(139, 30, 45, 0.48);
+  transform: translateY(-2px);
+}
+
+.campaign-editorial-meta {
+  margin: 1.35rem 0 0;
+  color: rgba(255, 249, 241, 0.76);
+  font-size: 0.77rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.campaign-product-stage {
+  display: grid;
+  min-height: 580px;
+  place-items: center;
+}
+
+.campaign-stage-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(39rem, 92%);
+  aspect-ratio: 1;
+  border: 1px solid rgba(242, 215, 154, 0.5);
+  border-radius: 48% 52% 54% 46% / 45% 47% 53% 55%;
+  background: radial-gradient(circle, rgba(242, 215, 154, 0.24) 0%, rgba(116, 30, 50, 0.16) 42%, transparent 70%);
+  box-shadow: 0 0 80px rgba(242, 215, 154, 0.18), inset 0 0 56px rgba(255, 249, 241, 0.12);
+  transform: translate(-50%, -50%);
+}
+
+.campaign-stage-image {
+  position: relative;
+  z-index: 1;
+  width: min(28rem, 82%);
+  height: min(37rem, 70vh);
+  overflow: hidden;
+  border: 1px solid rgba(242, 215, 154, 0.72);
+  border-radius: 49% 51% 42% 58% / 34% 39% 61% 66%;
+  background: linear-gradient(145deg, rgba(255, 249, 241, 0.22), rgba(16, 44, 39, 0.12));
+  box-shadow: 0 32px 70px rgba(3, 13, 21, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  padding: 0.65rem;
+}
+
+.campaign-stage-image::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 48px rgba(3, 13, 21, 0.24);
+  content: '';
+  pointer-events: none;
+}
+
+.campaign-stage-image .campaign-hero-media {
+  border-radius: inherit;
+  filter: drop-shadow(0 20px 28px rgba(3, 13, 21, 0.3));
+}
+
+.campaign-stage-spark {
+  position: absolute;
+  z-index: 2;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 999px;
+  background: #f2d79a;
+  box-shadow: 0 0 0.8rem #f2d79a, 0 0 2rem #f2d79a;
+}
+
+.campaign-stage-spark-one { top: 17%; right: 13%; }
+.campaign-stage-spark-two { bottom: 23%; left: 9%; width: 0.55rem; height: 0.55rem; }
+.campaign-stage-spark-three { top: 42%; left: 2%; width: 0.42rem; height: 0.42rem; }
+
+.campaign-offer-seal {
+  position: absolute;
+  right: 4%;
+  bottom: 8%;
+  z-index: 3;
+  display: flex;
+  width: 12.25rem;
+  min-height: 12.25rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(242, 215, 154, 0.8);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, rgba(255, 249, 241, 0.24), transparent 28%), linear-gradient(145deg, rgba(116, 30, 50, 0.94), rgba(11, 31, 42, 0.94));
+  box-shadow: 0 18px 44px rgba(3, 13, 21, 0.46), inset 0 0 0 6px rgba(242, 215, 154, 0.1);
+  color: #fff9f1;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.campaign-offer-seal-label,
+.campaign-offer-seal-name {
+  font-size: 0.58rem;
+  font-weight: 850;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.campaign-offer-seal-label { color: #f2d79a; }
+.campaign-offer-seal-name { margin-top: 0.25rem; color: rgba(255, 249, 241, 0.82); }
+
+.campaign-offer-seal strong {
+  color: #f2d79a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.campaign-offer-seal strong small {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.campaign-offer-seal div { margin-top: 0.4rem; }
+.campaign-offer-seal b { margin-right: 0.35rem; font-size: 1.15rem; }
+.campaign-offer-seal s { color: rgba(255, 249, 241, 0.54); font-size: 0.68rem; }
+.campaign-offer-seal p { margin: 0.25rem 0 0; color: #f2d79a; font-size: 0.69rem; font-weight: 750; }
+
+.campaign-offer-seal button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.45rem;
+  border: 0;
+  background: transparent;
+  color: #fff9f1;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.campaign-mobile-editorial::after {
+  background: linear-gradient(180deg, rgba(6, 19, 31, 0.42) 0%, rgba(6, 19, 31, 0.12) 35%, rgba(6, 19, 31, 0.58) 100%);
+}
+
+.campaign-mobile-intro { text-shadow: 0 5px 18px rgba(3, 13, 21, 0.48); }
+.campaign-mobile-intro h1 {
+  max-width: 8ch;
+  margin: 0;
+  color: #fff9f1;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3rem, 13vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+}
+
+.campaign-mobile-subheading { margin: 0.9rem 0 0; color: #f2d79a; font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+.campaign-mobile-description { margin: 0.7rem 0 0; color: rgba(255, 249, 241, 0.9); font-size: 0.87rem; line-height: 1.56; }
+
+.campaign-mobile-stage {
+  position: relative;
+  height: 19.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(242, 215, 154, 0.66);
+  border-radius: 48% 52% 15% 15% / 16% 16% 14% 14%;
+  background: radial-gradient(circle at 50% 32%, rgba(242, 215, 154, 0.28), transparent 40%), rgba(6, 19, 31, 0.46);
+  box-shadow: 0 22px 48px rgba(3, 13, 21, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.campaign-mobile-stage > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 22px rgba(3, 13, 21, 0.3));
+}
+
+.campaign-mobile-offer {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 0.45rem;
+  min-width: 10.4rem;
+  border: 1px solid rgba(242, 215, 154, 0.68);
+  border-radius: 1rem;
+  background: rgba(11, 31, 42, 0.86);
+  box-shadow: 0 12px 24px rgba(3, 13, 21, 0.34);
+  padding: 0.65rem 0.72rem;
+}
+
+.campaign-mobile-offer span { grid-column: 1 / -1; color: #f2d79a; font-size: 0.55rem; font-weight: 850; letter-spacing: 0.12em; text-transform: uppercase; }
+.campaign-mobile-offer b { align-self: center; color: #f2d79a; font-size: 0.62rem; }
+.campaign-mobile-offer strong { color: #fff9f1; font-size: 1.25rem; line-height: 1; }
+.campaign-mobile-offer s { align-self: center; color: rgba(255, 249, 241, 0.56); font-size: 0.66rem; }
+.campaign-mobile-primary { width: 100%; }
+.campaign-mobile-secondary { min-height: 2.7rem; border-color: transparent; background: transparent; color: #fff9f1; box-shadow: none; }
+
+@keyframes campaign-snow-drift {
+  from { background-position: 0 -18px, 0 -36px, 0 -20px, 0 -48px; }
+  to { background-position: 54px 150px, -46px 204px, 38px 176px, -34px 214px; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .campaign-editorial-layout {
+    grid-template-columns: 0.86fr 1.14fr;
+    min-height: 640px;
+    padding-right: 2.5rem;
+    padding-left: 2.5rem;
+  }
+
+  .campaign-editorial-copy { padding-top: 1rem; padding-bottom: 1rem; }
+  .campaign-editorial-title { font-size: clamp(3.65rem, 7.2vw, 4.8rem); }
+  .campaign-product-stage { min-height: 480px; }
+  .campaign-stage-image { width: min(23rem, 86%); height: 30rem; }
+  .campaign-offer-seal { right: 0; bottom: 6%; transform: scale(0.86); transform-origin: bottom right; }
+}
+
+@media (max-width: 360px) {
+  .campaign-mobile-stage { height: 17.25rem; }
+  .campaign-mobile-offer { min-width: 9.55rem; padding: 0.58rem 0.64rem; }
+  .campaign-mobile-description { font-size: 0.81rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campaign-snowfall { animation: none; }
 }

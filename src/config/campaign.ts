@@ -1,10 +1,10 @@
-import diwaliProductImage from '../assets/images/diwali/diwali-combo-hero.png';
-import diwaliDesktopBackgroundImage from '../assets/images/diwali/diwali-bg-desktop.png';
-import diwaliMobileBackgroundImage from '../assets/images/diwali/diwali-bg-mobile.png';
+import christmasProductImage from '../assets/images/diwali/combo-hero.png';
+import christmasDesktopBackgroundImage from '../assets/images/diwali/bg-desktop.png';
+import christmasMobileBackgroundImage from '../assets/images/diwali/bg-mobile.png';
 import { products } from '../utils/productData';
 import { calculateDiscountPercentage, calculateSavingsAmount } from '../utils/pricing';
 
-export type CampaignTheme = 'diwali';
+export type CampaignTheme = 'christmas';
 export type CampaignMediaType = 'image';
 
 export type CampaignCTA = {
@@ -75,37 +75,37 @@ export type CampaignConfig = {
 };
 
 export const campaign: CampaignConfig = {
-  campaignName: 'MaySecret The Diwali Glow Edit',
-  campaignLabel: 'MaySecret • The Diwali Glow Edit',
-  campaignTheme: 'diwali',
-  heading: 'Light Up Your Glow',
-  subHeading: 'Celebrate the Festival of Lights.',
-  description: 'Discover Korean-inspired skincare essentials made to bring a little more glow to your everyday routine.',
+  campaignName: 'MaySecret The Christmas Glow Experience',
+  campaignLabel: 'MaySecret Presents • The Christmas Glow Edit',
+  campaignTheme: 'christmas',
+  heading: 'Unwrap Your Glow.',
+  subHeading: 'A Little Christmas Magic, A Lot More Glow.',
+  description: 'Celebrate the season with Korean-inspired skincare essentials and festive savings made for your everyday glow.',
   accentColors: {
-    primary: '#501B32',
-    secondary: '#32143C',
-    accent: '#C9A45E',
-    deep: '#24102D',
-    soft: '#FFF9F2',
+    primary: '#8B1E2D',
+    secondary: '#173B4D',
+    accent: '#D8B66D',
+    deep: '#0B1F2A',
+    soft: '#FFF8EE',
   },
   gradientColors: {
-    hero: 'linear-gradient(122deg, #24102D 0%, #32143C 52%, #24102D 100%)',
-    announcement: 'linear-gradient(90deg, #24102D 0%, #501B32 50%, #24102D 100%)',
+    hero: 'linear-gradient(122deg, #0B1F2A 0%, #173B4D 52%, #0B1F2A 100%)',
+    announcement: 'linear-gradient(90deg, #0B1F2A 0%, #8B1E2D 50%, #0B1F2A 100%)',
   },
-  heroDesktopImage: diwaliProductImage,
-  heroTabletImage: diwaliProductImage,
-  heroMobileImage: diwaliProductImage,
-  heroDesktopBackgroundImage: diwaliDesktopBackgroundImage,
-  heroMobileBackgroundImage: diwaliMobileBackgroundImage,
-  featuredPromoMedia: diwaliProductImage,
+  heroDesktopImage: christmasProductImage,
+  heroTabletImage: christmasProductImage,
+  heroMobileImage: christmasProductImage,
+  heroDesktopBackgroundImage: christmasDesktopBackgroundImage,
+  heroMobileBackgroundImage: christmasMobileBackgroundImage,
+  featuredPromoMedia: christmasProductImage,
   heroImageFit: 'contain',
   heroImagePosition: 'center',
   heroMediaType: 'image',
-  heroMediaAlt: 'MaySecret Sunscreen Spray and Rice Brightening Serum in a Diwali skincare composition',
+  heroMediaAlt: 'MaySecret Sunscreen Spray and Rice Brightening Serum in a Christmas skincare composition',
   offerPercentage: maxDiscount,
-  announcementText: 'The Diwali Glow Edit ✦ Discover Your Festive Skincare ✦ Free Shipping',
-  primaryCTA: { label: 'Shop Diwali Glow', href: '/shop' },
-  secondaryCTA: { label: 'Explore Glow Combos', href: '#diwali-glow-combos' },
+  announcementText: 'The Christmas Glow Edit ✦ Festive Skincare Offers ✦ Free Shipping',
+  primaryCTA: { label: 'Shop Christmas Offers', href: '/shop' },
+  secondaryCTA: { label: 'Explore Combos', href: '/shop' },
   featuredComboName: 'Glow Combo Pack',
   featuredComboPrice: glowComboPrice,
   featuredComboOriginalPrice: glowComboOriginalPrice,

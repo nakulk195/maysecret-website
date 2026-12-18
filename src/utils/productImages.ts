@@ -7,7 +7,6 @@ const productImages: Record<string, string> = {
   'serum-combo.png': STORAGE_MEDIA.serumCombo.serumCombo.src,
   'serum-combo4.png': STORAGE_MEDIA.serumCombo.serumCombo4.src,
   'spray-combo.png': STORAGE_MEDIA.sprayCombo.sprayCombo.src,
-  'spray-combo3.png': STORAGE_MEDIA.sprayCombo.sprayCombo3.src,
   'sunscreen-spray.png': STORAGE_MEDIA.spray.sunscreenSpray.src,
   'sunscreen-spray.jpeg': STORAGE_MEDIA.spray.sunscreenSpray.src,
   'sunscreen-spray.jpg': STORAGE_MEDIA.spray.sunscreenSpray.src,

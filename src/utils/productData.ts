@@ -1,28 +1,27 @@
 import { ProductService } from '../services/productService';
 import { Product as SupabaseProduct } from '../lib/supabase';
 import { STORAGE_MEDIA } from '../config/storage';
+import serum3Img from '../assets/images/product/serum3.jpeg';
+import serum4Img from '../assets/images/product/serum4.jpeg';
+import spray3Img from '../assets/images/product/spray3.jpeg';
+import spray4Img from '../assets/images/product/spray4.jpeg';
+import combo3Img from '../assets/images/product/combo3.jpeg';
+import combo4Img from '../assets/images/product/combo4.jpeg';
 
 const brighteningSerumImg = STORAGE_MEDIA.serum.brighteningSerum.src;
 const brighteningSerum2Img = STORAGE_MEDIA.serum.brighteningSerum2.src;
-const brighteningSerum3Img = STORAGE_MEDIA.serum.brighteningSerum3.src;
-const brighteningSerum4Img = STORAGE_MEDIA.serum.brighteningSerum4.src;
 const brighteningSerumVideoImg = STORAGE_MEDIA.serum.brighteningSerum5.src;
 const sunscreenSprayImg = STORAGE_MEDIA.spray.sunscreenSpray.src;
 const sunscreenSpray2Img = STORAGE_MEDIA.spray.sunscreenSpray2.src;
-const sunscreenSpray3Img = STORAGE_MEDIA.spray.sunscreenSpray3.src;
-const sunscreenSpray4Img = STORAGE_MEDIA.spray.sunscreenSpray4.src;
 const sunscreenSprayVideoImg = STORAGE_MEDIA.spray.sunscreenSpray5.src;
 const comboImg = STORAGE_MEDIA.combo.combo.src;
 const combo2Img = STORAGE_MEDIA.combo.combo2.src;
-const combo3Img = STORAGE_MEDIA.combo.combo3.src;
-const combo4Img = STORAGE_MEDIA.combo.combo4.src;
 const serumComboImg = STORAGE_MEDIA.serumCombo.serumCombo.src;
 const serumCombo2Img = STORAGE_MEDIA.serumCombo.serumCombo2.src;
 const serumCombo3Img = STORAGE_MEDIA.serumCombo.serumCombo3.src;
 const serumCombo4Img = STORAGE_MEDIA.serumCombo.serumCombo4.src;
 const sprayComboImg = STORAGE_MEDIA.sprayCombo.sprayCombo.src;
 const sprayCombo2Img = STORAGE_MEDIA.sprayCombo.sprayCombo2.src;
-const sprayCombo3Img = STORAGE_MEDIA.sprayCombo.sprayCombo3.src;
 const heroVideo2Img = STORAGE_MEDIA.hero.hero2.src;
 const heroVideo3Img = STORAGE_MEDIA.hero.hero3.src;
 
@@ -86,8 +85,8 @@ export const products: Product[] = [
     images: [
       sunscreenSprayImg,
       sunscreenSpray2Img,
-      sunscreenSpray3Img,
-      sunscreenSpray4Img,
+      spray3Img,
+      spray4Img,
       sunscreenSprayVideoImg
     ],
     description: "Introducing our new sunscreen spray, fortified with advanced sun protection technology. Formulated with Suncat DE, Uvinul A Plus, and other powerful sunscreen agents, it provides broad-spectrum protection against both UVA and UVB rays. With its lightweight and non-greasy formula, it is perfect for daily use, keeping your skin safe and healthy under the sun.",
@@ -163,8 +162,8 @@ export const products: Product[] = [
     images: [
       brighteningSerumImg,
       brighteningSerum2Img,
-      brighteningSerum3Img,
-      brighteningSerum4Img,
+      serum3Img,
+      serum4Img,
       brighteningSerumVideoImg
     ],
     description: "A powerful brightening serum enriched with Rice Extract, Niacinamide and Sepiwhite designed to improve skin tone, reduce pigmentation and give a radiant glass glow skin effect.",
@@ -335,8 +334,7 @@ export const products: Product[] = [
     image: sprayComboImg,
     images: [
       sprayComboImg,
-      sprayCombo2Img,
-      sprayCombo3Img
+      sprayCombo2Img
     ],
     description: "Value combo pack with two May Secret Sunscreen Sprays for easy daily SPF protection at home, in your bag, or on the go.",
     benefits: [

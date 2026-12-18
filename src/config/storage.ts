@@ -29,15 +29,11 @@ export const STORAGE_MEDIA = {
   serum: {
     brighteningSerum: remoteAsset('Serum/brightening-serum.PNG'),
     brighteningSerum2: remoteAsset('Serum/brightening-serum2.PNG'),
-    brighteningSerum3: remoteAsset('Serum/brightening-serum3.JPG'),
-    brighteningSerum4: remoteAsset('Serum/brightening-serum4.PNG'),
     brighteningSerum5: remoteAsset('Serum/brightening-serum5.MOV'),
   },
   spray: {
     sunscreenSpray: remoteAsset('Spray/sunscreen-spray.jpeg'),
     sunscreenSpray2: remoteAsset('Spray/sunscreen-spray2.JPG'),
-    sunscreenSpray3: remoteAsset('Spray/sunscreen-spray3.JPG'),
-    sunscreenSpray4: remoteAsset('Spray/sunscreen-spray4.JPG'),
     sunscreenSpray5: remoteAsset('Spray/sunscreen-spray5.MOV'),
   },
   skincareTips: {
@@ -64,6 +60,5 @@ export const STORAGE_MEDIA = {
   sprayCombo: {
     sprayCombo: remoteAsset('SprayCombo/1.JPG'),
     sprayCombo2: remoteAsset('SprayCombo/2.JPG'),
-    sprayCombo3: remoteAsset('SprayCombo/3.JPG'),
   },
 } as const;

@@ -1213,6 +1213,13 @@ h1, h2, h3, h4, h5, h6 {
 .campaign-mobile-offer strong { color: #fff9f1; font-size: 1.25rem; line-height: 1; }
 .campaign-mobile-offer s { align-self: center; color: rgba(255, 249, 241, 0.56); font-size: 0.66rem; }
 .campaign-mobile-primary { width: 100%; }
+.campaign-hero-mobile .campaign-mobile-primary {
+  border-color: #f4daa0;
+  background: linear-gradient(135deg, #fff9f1 0%, #f4daa0 100%);
+  color: #0b1f2a;
+  box-shadow: 0 14px 30px rgba(3, 13, 21, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
 .campaign-mobile-secondary { min-height: 2.7rem; border-color: transparent; background: transparent; color: #fff9f1; box-shadow: none; }
 
 @keyframes campaign-snow-drift {
@@ -1239,6 +1246,18 @@ h1, h2, h3, h4, h5, h6 {
   .campaign-mobile-stage { height: 17.25rem; }
   .campaign-mobile-offer { min-width: 9.55rem; padding: 0.58rem 0.64rem; }
   .campaign-mobile-description { font-size: 0.81rem; }
+}
+
+@media (max-width: 639px) {
+  .featured-product-card .product-card-image {
+    height: clamp(15rem, 68vw, 17rem);
+    padding: 0.35rem;
+  }
+
+  .featured-product-card .product-card-image img {
+    width: 116%;
+    height: 116%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

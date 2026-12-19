@@ -1,6 +1,6 @@
-import christmasProductImage from '../assets/images/diwali/combo-hero.png';
-import christmasDesktopBackgroundImage from '../assets/images/diwali/bg-desktop.jpeg';
-import christmasMobileBackgroundImage from '../assets/images/diwali/bg-mobile.jpeg';
+import heroProductImage from '../assets/images/Hero_Img/combo-hero.png';
+import heroDesktopBackgroundImage from '../assets/images/Hero_Img/bg-desktop.jpeg';
+import heroMobileBackgroundImage from '../assets/images/Hero_Img/bg-mobile.png';
 import { products } from '../utils/productData';
 import { calculateDiscountPercentage, calculateSavingsAmount } from '../utils/pricing';
 
@@ -92,12 +92,12 @@ export const campaign: CampaignConfig = {
     hero: 'linear-gradient(122deg, #0B1F2A 0%, #173B4D 52%, #0B1F2A 100%)',
     announcement: 'linear-gradient(90deg, #0B1F2A 0%, #8B1E2D 50%, #0B1F2A 100%)',
   },
-  heroDesktopImage: christmasProductImage,
-  heroTabletImage: christmasProductImage,
-  heroMobileImage: christmasProductImage,
-  heroDesktopBackgroundImage: christmasDesktopBackgroundImage,
-  heroMobileBackgroundImage: christmasMobileBackgroundImage,
-  featuredPromoMedia: christmasProductImage,
+  heroDesktopImage: heroProductImage,
+  heroTabletImage: heroProductImage,
+  heroMobileImage: heroProductImage,
+  heroDesktopBackgroundImage: heroDesktopBackgroundImage,
+  heroMobileBackgroundImage: heroMobileBackgroundImage,
+  featuredPromoMedia: heroProductImage,
   heroImageFit: 'contain',
   heroImagePosition: 'center',
   heroMediaType: 'image',

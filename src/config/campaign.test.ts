@@ -1,4 +1,6 @@
 import { campaign } from './campaign';
+import christmasDesktopBackgroundImage from '../assets/images/diwali/bg-desktop.jpeg';
+import christmasMobileBackgroundImage from '../assets/images/diwali/bg-mobile.jpeg';
 
 describe('The Christmas Glow Edit campaign configuration', () => {
   it('uses the Christmas skincare copy and retains dynamic product-derived offers', () => {
@@ -15,6 +17,8 @@ describe('The Christmas Glow Edit campaign configuration', () => {
   });
 
   it('keeps decorative backgrounds separate from the responsive product campaign media', () => {
+    expect(campaign.heroDesktopBackgroundImage).toBe(christmasDesktopBackgroundImage);
+    expect(campaign.heroMobileBackgroundImage).toBe(christmasMobileBackgroundImage);
     expect(campaign.heroDesktopBackgroundImage).not.toBe(campaign.heroDesktopImage);
     expect(campaign.heroMobileBackgroundImage).not.toBe(campaign.heroMobileImage);
     expect(campaign.heroTabletImage).toBe(campaign.heroDesktopImage);

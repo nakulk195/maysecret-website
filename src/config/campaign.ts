@@ -1,6 +1,6 @@
 import christmasProductImage from '../assets/images/diwali/combo-hero.png';
-import christmasDesktopBackgroundImage from '../assets/images/diwali/bg-desktop.png';
-import christmasMobileBackgroundImage from '../assets/images/diwali/bg-mobile.png';
+import christmasDesktopBackgroundImage from '../assets/images/diwali/bg-desktop.jpeg';
+import christmasMobileBackgroundImage from '../assets/images/diwali/bg-mobile.jpeg';
 import { products } from '../utils/productData';
 import { calculateDiscountPercentage, calculateSavingsAmount } from '../utils/pricing';
 

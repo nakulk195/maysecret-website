@@ -1,61 +1,38 @@
+const crypto = require('crypto');
 const Razorpay = require('razorpay');
+const { authenticateRequest, buildQuote, getClients, getRequiredEnv } = require('./lib/checkout');
 
 module.exports = async (req, res) => {
-  // Set CORS headers
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-
-  // Handle preflight requests
-  if (req.method === 'OPTIONS') {
-    res.status(200).end();
-    return;
-  }
-
-  // Only allow POST requests
-  if (req.method !== 'POST') {
-    res.status(405).json({ error: 'Method not allowed' });
-    return;
-  }
-
+  if (req.method !== 'POST') return res.status(405).json({ success: false, error: 'Method not allowed' });
   try {
-    if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
-      res.status(500).json({ success: false, error: 'Razorpay keys are not configured' });
-      return;
-    }
+    const { auth, admin } = getClients();
+    const user = await authenticateRequest(req, auth);
+    const quote = await buildQuote({ admin, userId: user.id, bogoBundle: req.body?.bogoBundle, couponCode: req.body?.couponCode });
+    if (quote.total <= 0) return res.status(400).json({ success: false, error: 'The order total must be greater than zero.' });
 
-    const { amount, currency = 'INR', receipt } = req.body;
-    const numericAmount = Number(amount);
-
-    // Validate amount
-    if (!numericAmount || numericAmount <= 0) {
-      res.status(400).json({ error: 'Invalid amount' });
-      return;
-    }
-
-    const razorpay = new Razorpay({
-      key_id: process.env.RAZORPAY_KEY_ID,
-      key_secret: process.env.RAZORPAY_KEY_SECRET,
+    const razorpay = new Razorpay({ key_id: getRequiredEnv('RAZORPAY_KEY_ID'), key_secret: getRequiredEnv('RAZORPAY_KEY_SECRET') });
+    const intentId = crypto.randomUUID();
+    const razorpayOrder = await razorpay.orders.create({
+      amount: Math.round(quote.total * 100),
+      currency: 'INR',
+      receipt: `ms_${intentId.slice(0, 18)}`,
+      payment_capture: 1,
+      notes: { checkout_intent_id: intentId, user_id: user.id },
     });
 
-    // Create Razorpay order
-    const order = await razorpay.orders.create({
-      amount: Math.round(numericAmount * 100), // Convert rupees to paise
-      currency: currency,
-      receipt: receipt || `receipt_${Date.now()}`,
-      payment_capture: 1, // Auto capture payment
+    const { error } = await admin.from('checkout_intents').insert({
+      id: intentId,
+      user_id: user.id,
+      razorpay_order_id: razorpayOrder.id,
+      amount: quote.total,
+      quote,
+      expires_at: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
     });
+    if (error) throw new Error('Could not prepare this secure checkout. Please try again.');
 
-    res.status(200).json({
-      success: true,
-      order: order,
-    });
+    return res.status(200).json({ success: true, order: razorpayOrder, quote: { total: quote.total, subtotal: quote.subtotal, discount: quote.discount } });
   } catch (error) {
-    console.error('Error creating Razorpay order:', error);
-    res.status(500).json({
-      success: false,
-      error: 'Failed to create order',
-      message: error.message,
-    });
+    console.error('[create-order]', error.message);
+    return res.status(error.message.includes('Authentication') || error.message.includes('session') ? 401 : 400).json({ success: false, error: error.message || 'Unable to create payment order.' });
   }
 };

@@ -12,7 +12,7 @@ const FloatingSocialButtons: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-20 right-4 md:bottom-24 md:right-6 flex flex-col gap-3 z-50">
+    <div className="floating-social-buttons fixed right-3 z-50 flex flex-col gap-3 md:right-6">
       {/* WhatsApp Floating Button */}
       <motion.button
         initial={{ opacity: 0, scale: 0.8 }}

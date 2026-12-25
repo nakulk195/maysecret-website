@@ -1,5 +1,6 @@
 const APP_STORAGE_KEYS = [
   'guest_cart',
+  'maysecret_bogo_bundle',
   'guest_wishlist',
   'buy_now_checkout',
   'redirect_after_login',

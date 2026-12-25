@@ -8,7 +8,7 @@ describe('The Christmas Glow Edit campaign configuration', () => {
     expect(campaign.heading).toBe('Unwrap Your Glow.');
     expect(campaign.primaryCTA.label).toBe('Shop Christmas Offers');
     expect(campaign.secondaryCTA.href).toBe('/shop');
-    expect(campaign.announcementText).toBe('The Christmas Glow Edit ✦ Festive Skincare Offers ✦ Free Shipping');
+    expect(campaign.announcementText).toBe('CHRISTMAS & NEW YEAR GLOW EDIT ✦ FESTIVE SKINCARE OFFERS ✦ BUY 1 GET 1 FREE ✦');
     expect(campaign.announcementText).not.toMatch(/begins|ends|limited time/i);
     expect(campaign.offerPercentage).toBe(55);
     expect(campaign.featuredComboPrice).toBe('₹1,149');

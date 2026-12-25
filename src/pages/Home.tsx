@@ -13,10 +13,23 @@ import FoundersNote from '../components/FoundersNote';
 import CustomerTestimonials from '../components/CustomerTestimonials';
 import CampaignHero from '../components/hero/CampaignHero';
 import { BRAND_NAME } from '../config/brand';
+import BogoHero from '../components/bogo/BogoHero';
+import BogoFeaturedCard from '../components/bogo/BogoFeaturedCard';
+import { isBogoCampaignActive } from '../config/bogoCampaign';
+import sunscreenFeaturedImage from '../assets/images/campaign/sunscreen-spray.jpeg';
+import serumFeaturedImage from '../assets/images/campaign/serum-product.jpeg';
+import brighteningComboFeaturedImage from '../assets/images/campaign/brightening-combo.jpeg';
+
+const featuredCampaignImages: Partial<Record<number, string>> = {
+  1: sunscreenFeaturedImage,
+  2: serumFeaturedImage,
+  4: brighteningComboFeaturedImage,
+};
 
 const Home: React.FC = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isBogoActive, setIsBogoActive] = useState(() => isBogoCampaignActive());
 
   // Load products from local productData
   useEffect(() => {
@@ -31,6 +44,19 @@ const Home: React.FC = () => {
       setLoading(false);
     }
   }, []);
+
+  // Re-check at the campaign boundary so the original hero and products return
+  // automatically without requiring a new build or page refresh.
+  useEffect(() => {
+    const refreshCampaign = () => setIsBogoActive(isBogoCampaignActive());
+    refreshCampaign();
+    const interval = window.setInterval(refreshCampaign, 1000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const featuredProducts = isBogoActive
+    ? products.filter(product => product.isFeatured && ![1, 2, 3].includes(product.id))
+    : products.filter(product => product.isFeatured).slice(0, 5);
 
   const containerVariants = {
     hidden: { opacity: 1 },
@@ -55,14 +81,14 @@ const Home: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-white to-cream-100 font-['Inter',sans-serif]">
+    <div className="min-h-screen bg-gradient-to-br from-[#f7f3eb] via-white to-[#f4eee0] pb-24 font-['Inter',sans-serif] md:pb-0">
       {/* Floating Social Buttons */}
       <FloatingSocialButtons />
 
-      <CampaignHero />
+      {isBogoActive ? <BogoHero /> : <CampaignHero />}
 
       {/* Featured Products */}
-      <section className="py-8 md:py-12 px-4 bg-gradient-to-br from-pink-50 to-white">
+      <section className="featured-products-section px-4 py-8 md:py-12">
         <div className="max-w-7xl mx-auto">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -78,19 +104,19 @@ const Home: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="hidden sm:inline-block mb-4"
             >
-              <Sparkles className="w-12 h-12 text-pink-500 mx-auto mb-4" />
+              <Sparkles className="mx-auto mb-4 h-12 w-12 text-[#a47326]" />
             </motion.div>
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, ease: "easeOut" }}
-              className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800 mb-3 md:mb-6"
+              className="mb-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-2xl font-bold text-[#123a30] md:mb-6 md:text-3xl lg:text-4xl"
             >
               <span className="inline-block">Featured Products</span>
-              <span className="inline-block text-xl md:text-2xl lg:text-3xl font-medium text-pink-600" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>미래 제품</span>
+              <span className="inline-block text-xl font-medium text-[#a47326] md:text-2xl lg:text-3xl" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>미래 제품</span>
             </motion.h2>
-            <p className="text-sm md:text-base lg:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+            <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#52675f] md:text-base lg:text-xl">
               Discover our most popular and effective skincare products
             </p>
           </motion.div>
@@ -101,7 +127,15 @@ const Home: React.FC = () => {
             animate="visible"
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 px-0 py-3 sm:p-5"
           >
-            {products && products.length > 0 && products.filter((product) => product.isFeatured).slice(0, 5).map((product: Product, index: number) => (
+            {isBogoActive && (
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ scale: 1.02, y: -3, transition: { duration: 0.2 } }}
+              >
+                <BogoFeaturedCard />
+              </motion.div>
+            )}
+            {featuredProducts.map((product: Product) => (
               <motion.div
               key={product.id}
                 variants={itemVariants}
@@ -114,6 +148,7 @@ const Home: React.FC = () => {
                 <ProductCard 
                   product={product}
                   className="featured-product-card"
+                  imageOverride={featuredCampaignImages[product.id]}
                 />
               </motion.div>
             ))}

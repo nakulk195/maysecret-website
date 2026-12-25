@@ -9,7 +9,7 @@ import CartItemCard from '../components/CartItemCard';
 import { safeRemoveItem, safeSetItem } from '../utils/safeStorage';
 
 const Cart: React.FC = () => {
-  const { cart, loading, updateQuantity, removeFromCart, getCartTotal, getCartCount } = useCart();
+  const { cart, loading, updateQuantity, removeFromCart, getCartTotal, getCartCount, hasActiveBogoBundle, isBogoBundleItem, getCartItemPrice } = useCart();
   const { user } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
@@ -137,6 +137,13 @@ const Cart: React.FC = () => {
               <h2 className="text-xl font-semibold text-gray-800 mb-6">
                 Your Cart Items
               </h2>
+              {hasActiveBogoBundle && (
+                <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4">
+                  <p className="text-sm font-extrabold uppercase tracking-wide text-amber-900">MAY SECRET BOGO SPECIAL</p>
+                  <p className="mt-1 text-sm text-amber-900">Rice Brightening Serum × 1 + Sunscreen Spray × 1</p>
+                  <p className="mt-2 text-sm text-amber-800"><s>₹1,258</s> <strong className="ml-2 text-lg">Bundle total: ₹999</strong> <span className="ml-2 font-semibold text-emerald-700">Save ₹259</span></p>
+                </div>
+              )}
               <div className="space-y-6">
                 {loading ? (
                   <div className="flex justify-center items-center py-12">
@@ -170,6 +177,8 @@ const Cart: React.FC = () => {
                           onQuantityChange={handleQuantityChange}
                           onRemove={handleRemoveItem}
                           updatingItem={updatingItem}
+                          isBogoBundleItem={hasActiveBogoBundle && isBogoBundleItem(item.product_id)}
+                          displayPrice={getCartItemPrice(item)}
                         />
                       );
                     })}

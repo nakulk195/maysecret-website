@@ -13,7 +13,7 @@ import { safeGetItem, safeRemoveItem } from '../utils/safeStorage';
 
 const Payment: React.FC = () => {
   const { user } = useAuth();
-  const { cart, getCartTotal, clearCart } = useCart();
+  const { cart, getCartTotal, reloadCart, bogoBundle, hasActiveBogoBundle, getCartItemPrice } = useCart();
   const { showToast } = useToast();
   const navigate = useNavigate();
   
@@ -29,13 +29,17 @@ const Payment: React.FC = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [appliedCoupon, setAppliedCoupon] = useState<AppliedCoupon | null>(null);
   const cartTotal = getCartTotal();
-  const couponDiscount = appliedCoupon?.discountAmount || 0;
+  const couponDiscount = hasActiveBogoBundle ? 0 : appliedCoupon?.discountAmount || 0;
   const payableTotal = Math.max(0, cartTotal - couponDiscount);
   const clearPaymentCart = async () => {
     safeRemoveItem('buy_now_checkout');
     safeRemoveItem('pending_checkout_cart');
-    await clearCart();
+    await reloadCart();
   };
+
+  useEffect(() => {
+    if (hasActiveBogoBundle && appliedCoupon) setAppliedCoupon(null);
+  }, [hasActiveBogoBundle, appliedCoupon]);
 
   // Auth protection
   useEffect(() => {
@@ -102,6 +106,8 @@ const Payment: React.FC = () => {
         totalAmount: payableTotal,
         address,
         clearCart: clearPaymentCart,
+        bogoBundle: hasActiveBogoBundle ? bogoBundle : null,
+        couponCode: hasActiveBogoBundle ? undefined : appliedCoupon?.code,
       });
       showToast('Order successful');
       navigate(`/orders?success=1&orderId=${order.id}`);
@@ -423,7 +429,7 @@ const Payment: React.FC = () => {
                     {/* Price */}
                     <div className="text-right">
                       <p className="text-sm font-semibold text-warm-700">
-                        ₹{Number(item.cartProduct?.price || 0) * item.quantity}
+                        ₹{getCartItemPrice(item).toLocaleString()}
                       </p>
                     </div>
                   </div>
@@ -435,6 +441,8 @@ const Payment: React.FC = () => {
                 subtotal={cartTotal}
                 appliedCoupon={appliedCoupon}
                 onCouponChange={setAppliedCoupon}
+                disabled={hasActiveBogoBundle}
+                disabledMessage="Coupons cannot be combined with the MAY SECRET BOGO SPECIAL."
               />
 
               <div className="border-t border-gray-200 pt-4 space-y-2">

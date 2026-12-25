@@ -10,13 +10,17 @@ interface CartItemCardProps {
   onQuantityChange: (productId: string, newQuantity: number) => void;
   onRemove: (productId: string) => void;
   updatingItem: string | null;
+  isBogoBundleItem?: boolean;
+  displayPrice?: number;
 }
 
 const CartItemCard: React.FC<CartItemCardProps> = ({ 
   item, 
   onQuantityChange, 
   onRemove, 
-  updatingItem 
+  updatingItem,
+  isBogoBundleItem = false,
+  displayPrice
 }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const isUpdating = updatingItem === item.id || updatingItem === item.product_id;
@@ -54,7 +58,8 @@ const CartItemCard: React.FC<CartItemCardProps> = ({
     );
   }
 
-  const price = Number(item.cartProduct?.price || 0);
+  const regularPrice = Number(item.cartProduct?.price || 0);
+  const price = displayPrice ?? regularPrice * item.quantity;
 
   return (
     <motion.div
@@ -131,7 +136,13 @@ const CartItemCard: React.FC<CartItemCardProps> = ({
               <span className="text-lg font-semibold text-gray-900">
                 ₹{price.toLocaleString()}
               </span>
+              {isBogoBundleItem && price === 0 && (
+                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">FREE</span>
+              )}
             </div>
+            {isBogoBundleItem && (
+              <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-amber-700">Included in MAY SECRET BOGO SPECIAL</p>
+            )}
           </div>
 
           {/* Quantity Controls and Actions */}
@@ -140,7 +151,7 @@ const CartItemCard: React.FC<CartItemCardProps> = ({
             <div className="flex items-center space-x-2 sm:space-x-3">
               <button
                 onClick={() => handleQuantityChange(item.quantity - 1)}
-                disabled={isUpdating || item.quantity <= 1}
+                disabled={isUpdating || item.quantity <= 1 || isBogoBundleItem}
                 className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50 transition-colors disabled:opacity-50"
               >
                 <Minus size={16} />
@@ -152,7 +163,7 @@ const CartItemCard: React.FC<CartItemCardProps> = ({
               
               <button
                 onClick={() => handleQuantityChange(item.quantity + 1)}
-                disabled={isUpdating}
+                disabled={isUpdating || isBogoBundleItem}
                 className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50 transition-colors disabled:opacity-50"
               >
                 <Plus size={16} />
@@ -162,11 +173,13 @@ const CartItemCard: React.FC<CartItemCardProps> = ({
             {/* Total Price */}
             <div className="text-right">
               <p className="text-lg font-semibold text-gray-800">
-                ₹{(price * item.quantity).toLocaleString()}
+                ₹{price.toLocaleString()}
               </p>
-              {item.quantity > 1 && (
+              {isBogoBundleItem ? (
+                <p className="text-xs text-gray-500">Fixed at ×1 in the bundle</p>
+              ) : item.quantity > 1 && (
                 <p className="text-sm text-gray-500">
-                  ₹{price.toLocaleString()} each
+                  ₹{regularPrice.toLocaleString()} each
                 </p>
               )}
             </div>
@@ -178,7 +191,7 @@ const CartItemCard: React.FC<CartItemCardProps> = ({
               onClick={handleRemove}
               disabled={isUpdating}
               className="text-red-600 hover:text-red-700 hover:bg-red-50 transition-colors p-2 rounded-lg disabled:opacity-50"
-              title="Remove item"
+              title={isBogoBundleItem ? 'Remove BOGO bundle' : 'Remove item'}
             >
               <Trash2 size={18} />
             </motion.button>

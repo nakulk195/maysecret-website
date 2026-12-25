@@ -63,7 +63,7 @@ type PaymentMethod = 'online' | 'cod';
 
 const Address: React.FC = () => {
   const { user } = useAuth();
-  const { cart, getCartTotal, clearCart } = useCart();
+  const { cart, getCartTotal, reloadCart, bogoBundle, hasActiveBogoBundle, getCartItemPrice } = useCart();
   const { showToast } = useToast();
   const { addresses, loading: addressesLoading, error: addressesError, addAddress, updateAddress, deleteAddress } = useAddresses();
   const navigate = useNavigate();
@@ -101,13 +101,19 @@ const Address: React.FC = () => {
     : cart.length > 0
       ? cart
       : pendingCheckoutItems;
-  const cartTotal = checkoutItems.length > 0
+  const isLiveCartCheckout = buyNowItems.length === 0 && cart.length > 0;
+  const isBogoCheckout = isLiveCartCheckout && hasActiveBogoBundle;
+  const getCheckoutItemPrice = (item: any) => isBogoCheckout
+    ? getCartItemPrice(item)
+    : Number(item.cartProduct?.price || 0) * Number(item.quantity || 1);
+  const cartTotal = isLiveCartCheckout
+    ? getCartTotal()
+    : checkoutItems.length > 0
     ? checkoutItems.reduce((total, item) => {
-        const price = Number(item.cartProduct?.price || 0);
-        return total + price * Number(item.quantity || 1);
+        return total + getCheckoutItemPrice(item);
       }, 0)
     : getCartTotal();
-  const couponDiscount = appliedCoupon?.discountAmount || 0;
+  const couponDiscount = isBogoCheckout ? 0 : appliedCoupon?.discountAmount || 0;
   const payableTotal = Math.max(0, cartTotal - couponDiscount);
   const clearCheckoutItems = async () => {
     if (buyNowItems.length > 0) {
@@ -117,8 +123,12 @@ const Address: React.FC = () => {
     }
 
     safeRemoveItem('pending_checkout_cart');
-    await clearCart();
+    await reloadCart();
   };
+
+  useEffect(() => {
+    if (isBogoCheckout && appliedCoupon) setAppliedCoupon(null);
+  }, [isBogoCheckout, appliedCoupon]);
 
   // Auth protection
   useEffect(() => {
@@ -413,6 +423,8 @@ const Address: React.FC = () => {
         totalAmount: payableTotal,
         address: selectedAddress,
         clearCart: clearCheckoutItems,
+        bogoBundle: isBogoCheckout ? bogoBundle : null,
+        couponCode: isBogoCheckout ? undefined : appliedCoupon?.code,
       };
 
       if (paymentMethod === 'cod') {
@@ -849,10 +861,7 @@ const Address: React.FC = () => {
                     {/* Price */}
                     <div className="text-right">
                       <p className="text-sm font-semibold text-warm-700">
-                        ₹{typeof item.cartProduct?.price === 'string' 
-                          ? (parseFloat(item.cartProduct.price) * item.quantity).toLocaleString()
-                          : ((item.cartProduct?.price || 0) * item.quantity).toLocaleString()
-                        }
+                        ₹{getCheckoutItemPrice(item).toLocaleString()}
                       </p>
                     </div>
                   </div>
@@ -864,6 +873,8 @@ const Address: React.FC = () => {
                   subtotal={cartTotal}
                   appliedCoupon={appliedCoupon}
                   onCouponChange={setAppliedCoupon}
+                  disabled={isBogoCheckout}
+                  disabledMessage="Coupons cannot be combined with the MAY SECRET BOGO SPECIAL."
                 />
               </div>
 
@@ -1035,10 +1046,7 @@ const Address: React.FC = () => {
                       {/* Price */}
                       <div className="text-right">
                         <p className="text-sm font-semibold text-warm-700">
-                          ₹{typeof item.cartProduct?.price === 'string' 
-                            ? (parseFloat(item.cartProduct.price) * item.quantity).toLocaleString()
-                            : ((item.cartProduct?.price || 0) * item.quantity).toLocaleString()
-                          }
+                        ₹{getCheckoutItemPrice(item).toLocaleString()}
                         </p>
                       </div>
                     </div>
@@ -1050,6 +1058,8 @@ const Address: React.FC = () => {
                     subtotal={cartTotal}
                     appliedCoupon={appliedCoupon}
                     onCouponChange={setAppliedCoupon}
+                  disabled={isBogoCheckout}
+                  disabledMessage="Coupons cannot be combined with the MAY SECRET BOGO SPECIAL."
                   />
                 </div>
 

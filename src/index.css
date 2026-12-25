@@ -1250,14 +1250,443 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 639px) {
   .featured-product-card .product-card-image {
-    height: clamp(15rem, 68vw, 17rem);
+    height: clamp(16rem, 72vw, 18rem);
     padding: 0.35rem;
   }
 
   .featured-product-card .product-card-image img {
-    width: 116%;
-    height: 116%;
+    width: 100%;
+    height: 100%;
   }
+}
+
+/* Final festive campaign artwork: full product compositions stay uncropped at every viewport. */
+.featured-products-section {
+  background:
+    radial-gradient(circle at 10% 4%, rgba(247, 223, 167, 0.38), transparent 23rem),
+    radial-gradient(circle at 92% 95%, rgba(11, 74, 58, 0.1), transparent 24rem),
+    linear-gradient(135deg, #fffdf8 0%, #f4f8f1 52%, #fbf3e5 100%);
+}
+
+.featured-product-card {
+  border-color: rgba(164, 116, 38, 0.24) !important;
+  background: #fffdf8 !important;
+  box-shadow: 0 14px 32px rgba(8, 49, 39, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
+}
+
+.featured-product-card:hover {
+  border-color: rgba(164, 116, 38, 0.52) !important;
+  box-shadow: 0 18px 38px rgba(8, 49, 39, 0.17), 0 0 0 1px rgba(247, 223, 167, 0.42) !important;
+}
+
+.featured-product-card .product-card-image {
+  background: radial-gradient(circle at 50% 42%, rgba(247, 223, 167, 0.36), transparent 52%), linear-gradient(145deg, #f5f0e5, #fffdf8);
+  border-bottom: 1px solid rgba(164, 116, 38, 0.16);
+}
+
+.featured-product-card .product-card-image img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.featured-product-card .product-card-content {
+  background: linear-gradient(180deg, #fffdf8 0%, #f7fbf5 100%);
+}
+
+.featured-product-card .product-card-title,
+.featured-product-card .product-card-price > div > span:first-child {
+  color: #123a30;
+}
+
+.featured-product-card .product-card-price [class*='bg-[#E53935]'] {
+  background-color: #bd7c18;
+  box-shadow: 0 6px 18px rgba(189, 124, 24, 0.22);
+}
+
+.featured-product-card .product-card-actions {
+  border-color: rgba(164, 116, 38, 0.18);
+}
+
+.featured-product-card .product-card-actions a {
+  background: #0b4a3a;
+}
+
+.featured-product-card .product-card-actions a:hover {
+  background: #06342a;
+}
+
+.featured-bogo-card .product-card-image {
+  background: radial-gradient(circle at 50% 42%, rgba(232, 199, 126, 0.44), transparent 56%), linear-gradient(145deg, #FFF3D6, #ffffff);
+}
+
+.featured-bogo-card .featured-bogo-card-image {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+}
+
+.bogo-festive-hero-overlay {
+  background:
+    radial-gradient(circle at 7% 18%, rgba(165, 42, 69, 0.72), transparent 34%),
+    radial-gradient(circle at 88% 8%, rgba(255, 253, 246, 0.28), transparent 21%),
+    radial-gradient(circle at 78% 88%, rgba(134, 31, 53, 0.48), transparent 38%),
+    linear-gradient(90deg, rgba(84, 21, 37, 0.96) 0%, rgba(134, 31, 53, 0.86) 45%, rgba(84, 21, 37, 0.62) 100%);
+}
+
+.bogo-festive-hero::before {
+  position: absolute;
+  z-index: -5;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 82%, rgba(165, 42, 69, 0.28), transparent 28%),
+    radial-gradient(circle at 62% 14%, rgba(255, 255, 255, 0.12), transparent 20%);
+  content: '';
+  pointer-events: none;
+}
+
+.bogo-festive-copy {
+  border-color: rgba(232, 199, 126, 0.62) !important;
+  background:
+    radial-gradient(circle at 11% 5%, rgba(255, 255, 255, 0.14), transparent 25%),
+    radial-gradient(circle at 100% 100%, rgba(165, 42, 69, 0.72), transparent 56%),
+    linear-gradient(135deg, rgba(84, 21, 37, 0.98) 0%, rgba(134, 31, 53, 0.95) 57%, rgba(84, 21, 37, 0.94) 100%) !important;
+  box-shadow: 0 20px 50px rgba(38, 7, 17, 0.42), 0 0 0 1px rgba(255, 243, 214, 0.08) inset !important;
+}
+
+.bogo-festive-product-stage > div {
+  border-color: rgba(232, 199, 126, 0.72) !important;
+  background:
+    radial-gradient(circle at 30% 8%, rgba(255, 255, 255, 0.18), transparent 26%),
+    linear-gradient(145deg, rgba(165, 42, 69, 0.48), rgba(84, 21, 37, 0.82)) !important;
+}
+
+.featured-products-section--bogo {
+  background:
+    radial-gradient(circle at 10% 4%, rgba(232, 199, 126, 0.24), transparent 23rem),
+    radial-gradient(circle at 92% 95%, rgba(134, 31, 53, 0.12), transparent 24rem),
+    linear-gradient(135deg, #FFF3D6 0%, #ffffff 52%, #FFF3D6 100%);
+}
+
+.featured-products-section--bogo h2 { color: #541525 !important; }
+.featured-products-section--bogo h2 span:last-child,
+.featured-products-section--bogo .text-\[\#a47326\] { color: #A52A45 !important; }
+.featured-products-section--bogo .text-\[\#52675f\] { color: #541525 !important; }
+
+.featured-products-section--bogo .featured-product-card:not(.featured-bogo-card) {
+  border-color: rgba(232, 199, 126, 0.72) !important;
+  background: #541525 !important;
+  box-shadow: 0 14px 32px rgba(38, 7, 17, 0.2), inset 0 1px 0 rgba(255, 243, 214, 0.12) !important;
+}
+
+.featured-products-section--bogo .featured-product-card:not(.featured-bogo-card):hover {
+  border-color: #E8C77E !important;
+  box-shadow: 0 18px 38px rgba(38, 7, 17, 0.26), 0 0 0 1px rgba(232, 199, 126, 0.34) !important;
+}
+
+.featured-products-section--bogo .featured-product-card:not(.featured-bogo-card) .product-card-image {
+  background: radial-gradient(circle at 50% 42%, rgba(232, 199, 126, 0.34), transparent 52%), linear-gradient(145deg, #FFF3D6, #ffffff);
+  border-bottom-color: rgba(232, 199, 126, 0.48);
+}
+
+.featured-products-section--bogo .featured-product-card:not(.featured-bogo-card) .product-card-content {
+  background: linear-gradient(180deg, #541525 0%, #861F35 100%);
+}
+
+.featured-products-section--bogo .featured-product-card:not(.featured-bogo-card) .product-card-title,
+.featured-products-section--bogo .featured-product-card:not(.featured-bogo-card) .product-card-price > div > span:first-child {
+  color: #FFF3D6 !important;
+}
+
+.featured-products-section--bogo .featured-product-card:not(.featured-bogo-card) .product-card-rating,
+.featured-products-section--bogo .featured-product-card:not(.featured-bogo-card) .product-card-price s {
+  color: rgba(255, 243, 214, 0.72) !important;
+}
+
+.featured-products-section--bogo .featured-product-card:not(.featured-bogo-card) [class*='bg-rose-600'],
+.featured-products-section--bogo .featured-product-card:not(.featured-bogo-card) .product-card-price [class*='bg-[#E53935]'] {
+  background-color: #E8C77E !important;
+  color: #541525 !important;
+  box-shadow: 0 6px 18px rgba(232, 199, 126, 0.2) !important;
+}
+
+.featured-products-section--bogo .featured-product-card:not(.featured-bogo-card) .product-card-actions {
+  border-color: rgba(232, 199, 126, 0.36) !important;
+}
+
+.featured-products-section--bogo .featured-product-card:not(.featured-bogo-card) .product-card-actions a {
+  background: #FFF3D6 !important;
+  color: #541525 !important;
+}
+
+.featured-products-section--bogo .featured-product-card:not(.featured-bogo-card) .product-card-actions a:hover {
+  background: #E8C77E !important;
+}
+
+.featured-products-section--bogo .featured-bogo-card {
+  border-color: rgba(232, 199, 126, 0.78) !important;
+  background: linear-gradient(145deg, #541525 0%, #861F35 100%) !important;
+  color: #FFF3D6 !important;
+  box-shadow: 0 14px 32px rgba(38, 7, 17, 0.22), inset 0 1px 0 rgba(255, 243, 214, 0.12) !important;
+}
+
+.featured-products-section--bogo .featured-bogo-card .product-card-content {
+  background: linear-gradient(180deg, #541525 0%, #861F35 100%) !important;
+}
+
+.featured-products-section--bogo .featured-bogo-card .product-card-title,
+.featured-products-section--bogo .featured-bogo-card .product-card-price > div > span:first-child {
+  color: #FFF3D6 !important;
+}
+
+.featured-products-section--bogo .featured-bogo-card .product-card-actions {
+  border-color: rgba(232, 199, 126, 0.36) !important;
+}
+
+.featured-products-section--bogo .featured-bogo-card .product-card-actions a {
+  background: #FFF3D6 !important;
+  color: #541525 !important;
+}
+
+.featured-products-section--bogo .featured-bogo-card .product-card-actions a:hover {
+  background: #E8C77E !important;
+}
+
+.floating-social-buttons {
+  bottom: calc(5.75rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .floating-social-buttons { bottom: 6rem; }
+}
+
+@media (max-width: 767px) {
+  .bogo-festive-hero-overlay {
+    background:
+      radial-gradient(circle at 12% 15%, rgba(165, 42, 69, 0.66), transparent 35%),
+      radial-gradient(circle at 85% 7%, rgba(255, 253, 246, 0.24), transparent 19%),
+      linear-gradient(180deg, rgba(84, 21, 37, 0.88) 0%, rgba(134, 31, 53, 0.74) 42%, rgba(84, 21, 37, 0.88) 100%);
+  }
+
+  .bogo-festive-copy {
+    backdrop-filter: blur(12px);
+  }
+}
+
+.bogo-festive-hero {
+  min-height: 0;
+  background: #FFF9F5;
+}
+
+.bogo-festive-hero-overlay {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(197, 44, 70, 0.48), transparent 32%),
+    radial-gradient(circle at 90% 20%, rgba(232, 199, 126, 0.12), transparent 24%),
+    linear-gradient(125deg, rgba(114, 21, 42, 0.97) 0%, rgba(165, 29, 53, 0.94) 52%, rgba(114, 21, 42, 0.9) 100%);
+}
+
+.bogo-festive-hero::before {
+  display: none;
+}
+
+.bogo-festive-layout {
+  gap: 0.25rem;
+}
+
+.bogo-festive-copy {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  padding: 0.25rem 0 0;
+}
+
+.bogo-eyebrow {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.bogo-festive-product-stage {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  max-width: 370px;
+  margin-top: 0;
+  overflow: visible;
+  background: #FFFFFF;
+  padding: 2.55rem 1rem 1.1rem;
+}
+
+.bogo-festive-product-stage::before {
+  position: absolute;
+  z-index: -1;
+  top: -3.6rem;
+  left: -15%;
+  width: 130%;
+  height: 7.25rem;
+  border-radius: 50% 50% 0 0 / 78% 78% 0 0;
+  background: #FFFFFF;
+  content: '';
+}
+
+.bogo-festive-bundle-image {
+  max-height: clamp(225px, 63vw, 300px);
+  filter: drop-shadow(0 15px 18px rgba(53, 27, 34, 0.16));
+}
+
+.bogo-product-sparkle {
+  position: absolute;
+  z-index: 1;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: #C52C46;
+  filter: drop-shadow(0 2px 5px rgba(232, 199, 126, 0.6));
+}
+
+.bogo-product-sparkle-one {
+  top: 34%;
+  left: 8%;
+}
+
+.bogo-product-sparkle-two {
+  top: 48%;
+  right: 7%;
+  width: 0.85rem;
+  height: 0.85rem;
+  color: #E8C77E;
+}
+
+.bogo-festive-snowfall {
+  z-index: -1;
+  opacity: 0.55;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.88) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(255, 243, 214, 0.72) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.64) 0 1.4px, transparent 2.2px);
+  background-position: 0 0, 32px 48px, 76px 18px;
+  background-size: 84px 88px, 112px 116px, 148px 142px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+}
+
+.bogo-pine {
+  position: absolute;
+  z-index: 2;
+  top: -0.5rem;
+  width: clamp(5rem, 19vw, 9rem);
+  opacity: 0.86;
+  pointer-events: none;
+}
+
+.bogo-pine-left {
+  left: -0.7rem;
+}
+
+.bogo-pine-right {
+  right: -0.7rem;
+  transform: scaleX(-1);
+}
+
+.bogo-hero-countdown {
+  gap: 0.35rem;
+}
+
+.bogo-hero-countdown > div {
+  min-width: 2.9rem;
+  border-color: rgba(232, 199, 126, 0.7);
+  background: rgba(255, 255, 255, 0.94);
+  padding: 0.35rem 0.45rem;
+  color: #541525;
+}
+
+.bogo-hero-countdown > div span {
+  color: #72152A;
+}
+
+@media (max-width: 380px) {
+  .bogo-festive-copy > p:nth-of-type(2) {
+    font-size: 0.7rem;
+    letter-spacing: 0.09em;
+  }
+
+  .bogo-festive-copy h1 {
+    font-size: 2rem;
+  }
+
+  .bogo-hero-actions {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+  }
+
+  .bogo-hero-actions > a {
+    min-height: 42px;
+    padding-right: 0.7rem;
+    padding-left: 0.7rem;
+    font-size: 0.625rem;
+    white-space: nowrap;
+  }
+
+  .bogo-hero-primary svg {
+    width: 0.8rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .bogo-festive-hero {
+    min-height: 610px;
+    background: #72152A;
+  }
+
+  .bogo-festive-hero-overlay {
+    background:
+      radial-gradient(circle at 12% 12%, rgba(197, 44, 70, 0.48), transparent 30%),
+      linear-gradient(95deg, rgba(114, 21, 42, 0.97) 0%, rgba(165, 29, 53, 0.91) 48%, rgba(114, 21, 42, 0.62) 100%);
+  }
+
+  .bogo-festive-layout {
+    min-height: 610px;
+    gap: 2rem;
+  }
+
+  .bogo-festive-copy {
+    padding: 0;
+  }
+
+  .bogo-festive-snow-wave {
+    z-index: 0;
+    height: 31%;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F5 100%);
+    clip-path: ellipse(76% 70% at 50% 100%);
+  }
+
+  .bogo-festive-product-stage {
+    max-width: 32rem;
+    margin-top: 1rem;
+    background: transparent;
+    padding: 2rem 1rem 3rem;
+  }
+
+  .bogo-festive-product-stage::before {
+    display: none;
+  }
+
+  .bogo-festive-bundle-image {
+    max-height: min(42vw, 440px);
+  }
+
+  .bogo-pine {
+    top: 0;
+    width: 11rem;
+  }
+
+  .bogo-pine-left { left: -0.5rem; }
+  .bogo-pine-right { right: -0.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

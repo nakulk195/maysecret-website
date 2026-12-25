@@ -6,9 +6,11 @@ interface CouponBoxProps {
   subtotal: number;
   appliedCoupon: AppliedCoupon | null;
   onCouponChange: (coupon: AppliedCoupon | null) => void;
+  disabled?: boolean;
+  disabledMessage?: string;
 }
 
-const CouponBox: React.FC<CouponBoxProps> = ({ subtotal, appliedCoupon, onCouponChange }) => {
+const CouponBox: React.FC<CouponBoxProps> = ({ subtotal, appliedCoupon, onCouponChange, disabled = false, disabledMessage = 'Coupons cannot be combined with this offer.' }) => {
   const [couponCode, setCouponCode] = useState('');
   const [message, setMessage] = useState('');
   const [messageType, setMessageType] = useState<'success' | 'error' | ''>('');
@@ -48,7 +50,9 @@ const CouponBox: React.FC<CouponBoxProps> = ({ subtotal, appliedCoupon, onCoupon
         <p className="text-sm font-semibold text-gray-900">Have a coupon code?</p>
       </div>
 
-      {appliedCoupon ? (
+      {disabled ? (
+        <p className="text-sm font-medium text-amber-800">{disabledMessage}</p>
+      ) : appliedCoupon ? (
         <div className="flex items-center justify-between gap-3 rounded-lg border border-green-200 bg-green-50 px-3 py-2">
           <div className="flex min-w-0 items-center gap-2">
             <CheckCircle className="h-4 w-4 flex-shrink-0 text-green-600" />

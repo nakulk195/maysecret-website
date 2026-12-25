@@ -4,6 +4,28 @@ import { useAuth } from './AuthContext';
 import { resolveSupabaseProductId } from '../utils/productIdResolver';
 import { getErrorMessage, withTimeout } from '../utils/safeAsync';
 import { safeGetItem, safeRemoveItem, safeSetItem } from '../utils/safeStorage';
+import { BOGO_CAMPAIGN_ID, BOGO_PRODUCTS, BogoBundleSelection, BogoPrimaryProduct, isBogoCampaignActive } from '../config/bogoCampaign';
+import { getBogoLinePrice, isBogoBundleComplete, isBogoBundleItem as isBundleItem } from '../utils/bogoPricing';
+import { products as catalogueProducts } from '../utils/productData';
+
+const BOGO_BUNDLE_STORAGE_KEY = 'maysecret_bogo_bundle';
+
+const readBogoBundle = (): BogoBundleSelection | null => {
+  try {
+    const stored = safeGetItem(BOGO_BUNDLE_STORAGE_KEY);
+    if (!stored) return null;
+    const parsed = JSON.parse(stored);
+    if (
+      parsed?.campaignId !== BOGO_CAMPAIGN_ID ||
+      typeof parsed?.primaryProductId !== 'string' ||
+      !Array.isArray(parsed?.includedProductIds) ||
+      parsed.includedProductIds.length !== 2
+    ) return null;
+    return parsed as BogoBundleSelection;
+  } catch {
+    return null;
+  }
+};
 
 // Types
 export interface CartItem {
@@ -20,9 +42,15 @@ interface CartContextType {
   addToCart: (product: Product, quantity?: number) => Promise<void>;
   removeFromCart: (productId: string) => Promise<void>;
   updateQuantity: (productId: string, quantity: number) => Promise<void>;
+  addBogoBundle: (primaryProduct: BogoPrimaryProduct) => Promise<void>;
   clearCart: () => Promise<void>;
+  reloadCart: () => Promise<void>;
   getCartTotal: () => number;
   getCartCount: () => number;
+  bogoBundle: BogoBundleSelection | null;
+  hasActiveBogoBundle: boolean;
+  isBogoBundleItem: (productId: string) => boolean;
+  getCartItemPrice: (item: CartItem) => number;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -43,6 +71,16 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
   const { user } = useAuth();
   const [cart, setCart] = useState<CartItem[]>([]);
   const [loading, setLoading] = useState(false);
+  const [bogoBundle, setBogoBundle] = useState<BogoBundleSelection | null>(() => readBogoBundle());
+
+  const persistBogoBundle = (bundle: BogoBundleSelection | null) => {
+    setBogoBundle(bundle);
+    if (bundle) {
+      safeSetItem(BOGO_BUNDLE_STORAGE_KEY, JSON.stringify(bundle));
+    } else {
+      safeRemoveItem(BOGO_BUNDLE_STORAGE_KEY);
+    }
+  };
 
   const readGuestCart = (): CartItem[] => {
     try {
@@ -157,6 +195,23 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
             await upsertUserCartItem(item.cartProduct, item.quantity);
           }
         }
+        // Guest entries use catalogue numbers. Once they are moved into the
+        // authenticated cart, preserve the bundle selection with the real UUIDs.
+        const guestBundle = readBogoBundle();
+        if (guestBundle?.campaignId === BOGO_CAMPAIGN_ID) {
+          try {
+            const resolvedIds = await Promise.all(guestBundle.includedProductIds.map(id => resolveSupabaseProductId({ id })));
+            const selectedProductId = await resolveSupabaseProductId({ id: guestBundle.primaryProductId });
+            persistBogoBundle({
+              campaignId: BOGO_CAMPAIGN_ID,
+              primaryProductId: selectedProductId,
+              includedProductIds: [resolvedIds[0], resolvedIds[1]],
+            });
+          } catch {
+            // A normal-priced cart is safer than retaining an unresolvable discount.
+            persistBogoBundle(null);
+          }
+        }
         safeRemoveItem('guest_cart');
       }
 
@@ -202,6 +257,14 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
 
   const addToCart = async (product: Product, quantity: number = 1) => {
     const localProductId = String(product.id);
+
+    if (
+      isBogoCampaignActive() &&
+      isBogoBundleComplete(cart, bogoBundle) &&
+      (isBundleItem(localProductId, bogoBundle) || Number(product.id) === BOGO_PRODUCTS.sunscreen || Number(product.id) === BOGO_PRODUCTS.serum)
+    ) {
+      throw new Error('This BOGO bundle is fixed at one of each product. Remove the bundle before adding either item separately.');
+    }
 
     try {
       if (user) {
@@ -261,6 +324,68 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
     }
   };
 
+  const addBogoBundle = async (primaryProduct: BogoPrimaryProduct) => {
+    if (!isBogoCampaignActive()) {
+      throw new Error('This BOGO offer is not active right now.');
+    }
+
+    const sunscreen = catalogueProducts.find(product => product.id === BOGO_PRODUCTS.sunscreen);
+    const serum = catalogueProducts.find(product => product.id === BOGO_PRODUCTS.serum);
+    if (!sunscreen || !serum) throw new Error('The BOGO products are unavailable.');
+    if (!sunscreen.stock || !serum.stock) throw new Error('This offer is unavailable because one of the products is out of stock.');
+
+    const productIds = user
+      ? await Promise.all([sunscreen, serum].map(product => resolveSupabaseProductId(product)))
+      : [String(sunscreen.id), String(serum.id)];
+
+    if (cart.some(item => productIds.includes(String(item.product_id)))) {
+      throw new Error('Remove Sunscreen Spray and Rice Brightening Serum from your cart before adding the BOGO bundle.');
+    }
+
+    if (user) {
+      const { data, error } = await supabase
+        .from('cart')
+        .select('product_id')
+        .eq('user_id', user.id)
+        .in('product_id', productIds);
+      if (error) throw error;
+      if (data?.length) {
+        throw new Error('Remove Sunscreen Spray and Rice Brightening Serum from your cart before adding the BOGO bundle.');
+      }
+    }
+
+    // Clear stale, incomplete browser metadata before creating a new bundle.
+    if (bogoBundle) persistBogoBundle(null);
+
+    try {
+      await addToCart(sunscreen as unknown as Product, 1);
+      await addToCart(serum as unknown as Product, 1);
+      const primaryProductId = primaryProduct === BOGO_PRODUCTS.sunscreen ? productIds[0] : productIds[1];
+      persistBogoBundle({
+        campaignId: BOGO_CAMPAIGN_ID,
+        primaryProductId,
+        includedProductIds: [productIds[0], productIds[1]],
+      });
+    } catch (error) {
+      // Do not leave a partially-created bundle in the cart when the second add fails.
+      try {
+        if (user) {
+          await supabase.from('cart').delete().eq('user_id', user.id).in('product_id', productIds);
+          setCart(previous => previous.filter(item => !productIds.includes(String(item.product_id))));
+        } else {
+          setCart(previous => {
+            const nextCart = previous.filter(item => !productIds.includes(String(item.product_id)));
+            saveGuestCart(nextCart);
+            return nextCart;
+          });
+        }
+      } finally {
+        persistBogoBundle(null);
+      }
+      throw error;
+    }
+  };
+
   const removeFromCart = async (productId: string) => {
     try {
       if (user) {
@@ -276,11 +401,13 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
           throw resolveError;
         }
 
+        const removesBundle = isBogoBundleComplete(cart, bogoBundle) && isBundleItem(resolvedProductId, bogoBundle);
+        const productIdsToRemove = removesBundle ? bogoBundle.includedProductIds : [resolvedProductId];
         const { error } = await withTimeout(supabase
           .from('cart')
           .delete()
           .eq('user_id', user.id)
-          .eq('product_id', resolvedProductId),
+          .in('product_id', productIdsToRemove),
           10000,
           'Cart remove timed out'
         );
@@ -293,13 +420,17 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
           throw error;
         }
 
-        setCart(prev => prev.filter(item => item.product_id !== resolvedProductId));
+        setCart(prev => prev.filter(item => !productIdsToRemove.includes(item.product_id)));
+        if (removesBundle) persistBogoBundle(null);
       } else {
+        const removesBundle = isBogoBundleComplete(cart, bogoBundle) && isBundleItem(productId, bogoBundle);
+        const productIdsToRemove = removesBundle ? bogoBundle.includedProductIds : [productId];
         setCart(prev => {
-          const nextCart = prev.filter(item => item.product_id !== productId);
+          const nextCart = prev.filter(item => !productIdsToRemove.includes(item.product_id));
           saveGuestCart(nextCart);
           return nextCart;
         });
+        if (removesBundle) persistBogoBundle(null);
       }
     } catch (error) {
       console.error(
@@ -325,6 +456,9 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
           throw resolveError;
         }
 
+        if (isBogoBundleComplete(cart, bogoBundle) && isBundleItem(resolvedProductId, bogoBundle)) {
+          throw new Error('BOGO items stay paired at one each. Remove the bundle to change it.');
+        }
         const safeQuantity = Math.max(1, Number(newQuantity || 1));
         const { data: existingRows, error: queryError } = await withTimeout(supabase
           .from('cart')
@@ -377,6 +511,9 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
         );
       } else {
         const safeQuantity = Math.max(1, Number(newQuantity || 1));
+        if (isBogoBundleComplete(cart, bogoBundle) && isBundleItem(productId, bogoBundle)) {
+          throw new Error('BOGO items stay paired at one each. Remove the bundle to change it.');
+        }
         setCart(prev => {
           const nextCart = prev.map(item =>
             item.product_id === productId
@@ -412,6 +549,7 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
         safeRemoveItem('guest_cart');
       }
       setCart([]);
+      persistBogoBundle(null);
     } catch (error) {
       console.error('Error clearing cart:', error);
       throw error;
@@ -419,10 +557,18 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
   };
 
   const getCartTotal = () => {
+    const bundleIsComplete = isBogoCampaignActive() && isBogoBundleComplete(cart, bogoBundle);
     return cart.reduce((total, item) => {
       const price = Number(item.cartProduct?.price || 0);
-      return total + (price * item.quantity);
+      return total + getBogoLinePrice(item.product_id, price * item.quantity, bogoBundle, bundleIsComplete);
     }, 0);
+  };
+
+  const hasActiveBogoBundle = isBogoCampaignActive() && isBogoBundleComplete(cart, bogoBundle);
+  const isBogoBundleItem = (productId: string) => isBundleItem(productId, bogoBundle);
+  const getCartItemPrice = (item: CartItem) => {
+    const price = Number(item.cartProduct?.price || 0) * item.quantity;
+    return getBogoLinePrice(item.product_id, price, bogoBundle, hasActiveBogoBundle);
   };
 
   const getCartCount = () => {
@@ -435,9 +581,15 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
     addToCart,
     removeFromCart,
     updateQuantity,
+    addBogoBundle,
     clearCart,
+    reloadCart: loadCart,
     getCartTotal,
     getCartCount,
+    bogoBundle,
+    hasActiveBogoBundle,
+    isBogoBundleItem,
+    getCartItemPrice,
   };
 
   return (

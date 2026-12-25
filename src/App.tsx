@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { CartProvider } from './contexts/CartContext';
 import { AuthProvider } from './contexts/AuthContext';
 import { WishlistProvider } from './contexts/WishlistContext';
@@ -17,7 +17,6 @@ import Login from './pages/Login';
 import Shop from './pages/Shop';
 import ProductDetails from './pages/ProductDetails';
 import Cart from './pages/Cart';
-import Checkout from './pages/Checkout';
 import Address from './pages/Address';
 import Payment from './pages/Payment';
 import UserInfo from './pages/UserInfo';
@@ -36,6 +35,7 @@ import ShippingPolicy from './pages/ShippingPolicy';
 import ReturnPolicy from './pages/ReturnPolicy';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsAndConditions from './pages/TermsAndConditions';
+import BogoOffer from './pages/BogoOffer';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import './App.css';
 
@@ -59,6 +59,7 @@ function App() {
                   <Route path="/" element={<Home />} />
                   <Route path="/login" element={<Login />} />
                   <Route path="/shop" element={<Shop />} />
+                  <Route path="/offers/bogo-999" element={<BogoOffer />} />
                   <Route path="/giftkit" element={<GiftKit />} />
                   <Route path="/product/:id" element={<ProductDetails />} />
                   <Route path="/cart" element={<Cart />} />
@@ -79,7 +80,7 @@ function App() {
                   } />
                   <Route path="/checkout" element={
                     <ProtectedRoute>
-                      <Checkout />
+                      <Navigate to="/address" replace />
                     </ProtectedRoute>
                   } />
                   <Route path="/order-success" element={<OrderSuccess />} />

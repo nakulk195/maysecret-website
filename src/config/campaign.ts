@@ -90,7 +90,7 @@ export const campaign: CampaignConfig = {
   },
   gradientColors: {
     hero: 'linear-gradient(122deg, #0B1F2A 0%, #173B4D 52%, #0B1F2A 100%)',
-    announcement: 'linear-gradient(90deg, #0B1F2A 0%, #8B1E2D 50%, #0B1F2A 100%)',
+    announcement: 'linear-gradient(90deg, #72152A 0%, #A51D35 50%, #72152A 100%)',
   },
   heroDesktopImage: heroProductImage,
   heroTabletImage: heroProductImage,
@@ -103,7 +103,7 @@ export const campaign: CampaignConfig = {
   heroMediaType: 'image',
   heroMediaAlt: 'MaySecret Sunscreen Spray and Rice Brightening Serum in a Christmas skincare composition',
   offerPercentage: maxDiscount,
-  announcementText: 'The Christmas Glow Edit ✦ Festive Skincare Offers ✦ Free Shipping',
+  announcementText: 'CHRISTMAS & NEW YEAR GLOW EDIT ✦ FESTIVE SKINCARE OFFERS ✦ BUY 1 GET 1 FREE ✦',
   primaryCTA: { label: 'Shop Christmas Offers', href: '/shop' },
   secondaryCTA: { label: 'Explore Combos', href: '/shop' },
   featuredComboName: 'Glow Combo Pack',

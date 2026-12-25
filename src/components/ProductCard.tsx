@@ -14,9 +14,11 @@ import { useToast } from '../contexts/ToastContext';
 interface ProductCardProps {
   product: Product;
   className?: string;
+  /** Campaign-only visual artwork. Product data, price, and checkout behaviour stay unchanged. */
+  imageOverride?: string;
 }
 
-const ProductCard: React.FC<ProductCardProps> = ({ product, className = '' }) => {
+const ProductCard: React.FC<ProductCardProps> = ({ product, className = '', imageOverride }) => {
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -89,6 +91,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, className = '' }) =>
 
   const discountPercentage = calculateDiscountPercentage(product.originalPrice, product.price);
   const savingsAmount = calculateSavingsAmount(product.originalPrice, product.price);
+  const productImage = imageOverride || getProductImage(product.image);
 
   const isComboHighlight = product.category === 'combo' && [3, 4, 5].includes(product.id);
   const comboSubtitle = product.id === 3 ? 'Complete Skincare Combo' : '2 Premium Products Included';
@@ -113,7 +116,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, className = '' }) =>
           
           {/* Product Image */}
           <motion.img
-            src={getProductImage(product.image)}
+            src={productImage}
             alt={product.name}
             className={`max-w-full max-h-full transition-transform duration-500 ${
               isHovered ? 'scale-105' : 'scale-100'

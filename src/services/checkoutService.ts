@@ -1,7 +1,7 @@
 import { User } from '@supabase/supabase-js';
 import { CartItem } from '../contexts/CartContext';
+import { BogoBundleSelection } from '../config/bogoCampaign';
 import { supabase } from '../lib/supabase';
-import { resolveSupabaseProductIdFromValue } from '../utils/productIdResolver';
 import { loadRazorpay } from '../utils/razorpay';
 import { getErrorMessage, withTimeout } from '../utils/safeAsync';
 import { safeRemoveItem } from '../utils/safeStorage';
@@ -25,199 +25,89 @@ export interface CheckoutAddress {
 interface CheckoutParams {
   user: User;
   cart: CartItem[];
+  /** Display-only amount. The server deliberately ignores it. */
   totalAmount: number;
   address: CheckoutAddress;
   clearCart: () => Promise<void>;
+  bogoBundle?: BogoBundleSelection | null;
+  couponCode?: string;
 }
 
-interface SaveOrderOptions {
-  paymentMethod: 'Razorpay' | 'COD';
-  paymentStatus: 'Paid' | 'Pending';
-  orderStatus: 'Confirmed';
-  razorpayResponse?: any;
-}
+type RazorpayResponse = {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+};
 
-const createRazorpayOrder = async (amount: number) => {
+const getAccessToken = async (): Promise<string> => {
+  const { data, error } = await supabase.auth.getSession();
+  if (error || !data.session?.access_token) throw new Error('Your session has expired. Please sign in again.');
+  return data.session.access_token;
+};
+
+const postSecureCheckout = async <T>(path: string, body: Record<string, unknown>): Promise<T> => {
+  const accessToken = await getAccessToken();
   const response = await withTimeout(
-    fetch('/api/create-order', {
+    fetch(path, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        amount,
-        currency: 'INR',
-        receipt: `receipt_${Date.now()}`,
-      }),
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
+      body: JSON.stringify(body),
     }),
-    10000,
-    'Payment order creation timed out'
+    15000,
+    'Checkout request timed out'
   );
-
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Unable to create payment order: ${errorText}`);
-  }
-
-  const data = await response.json();
-  if (!data.success || !data.order) {
-    throw new Error(data.error || 'Unable to create payment order');
-  }
-
-  return data.order;
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.success) throw new Error(data.error || 'Unable to complete secure checkout.');
+  return data as T;
 };
 
-const verifyPayment = async (response: any) => {
-  const verifyResponse = await withTimeout(
-    fetch('/api/verify-payment', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(response),
-    }),
-    10000,
-    'Payment verification timed out'
-  );
+const createRazorpayOrder = (bogoBundle?: BogoBundleSelection | null, couponCode?: string) =>
+  postSecureCheckout<{ order: any }>('/api/create-order', { bogoBundle, couponCode });
 
-  const data = await verifyResponse.json();
-  if (!verifyResponse.ok || !data.success) {
-    throw new Error(data.error || 'Payment verification failed');
-  }
-};
-
-const saveOrderToSupabase = async (
-  user: User,
-  cart: CartItem[],
-  totalAmount: number,
+const finalizeCheckout = (
+  paymentMethod: 'COD' | 'Razorpay',
   address: CheckoutAddress,
-  options: SaveOrderOptions
-) => {
-  const razorpayResponse = options.razorpayResponse || {};
-  const orderPayload: any = {
-    user_id: user.id,
-    total_amount: totalAmount,
-    status: 'processing',
-    payment_id: razorpayResponse.razorpay_payment_id || null,
-    razorpay_order_id: razorpayResponse.razorpay_order_id || null,
-    razorpay_signature: razorpayResponse.razorpay_signature || null,
-    payment_method: options.paymentMethod,
-    payment_status: options.paymentStatus,
-    order_status: options.orderStatus,
-    address_id: address.id || null,
-    address: JSON.stringify(address),
-  };
-
-  const { data: orderData, error: orderError } = await withTimeout(supabase
-    .from('orders')
-    .insert(orderPayload)
-    .select()
-    .single(),
-    10000,
-    'Order save timed out'
-  );
-
-  if (orderError) {
-    console.error('[checkoutService] Supabase order insert error:', orderError);
-    throw orderError;
-  }
-
-  if (!orderData?.id) {
-    throw new Error('Order was not saved correctly');
-  }
-
-  const orderItems = await Promise.all(
-    cart.map(async item => {
-      const resolvedProductId = await resolveSupabaseProductIdFromValue(item.product_id);
-
-      return {
-        order_id: orderData.id,
-        product_id: resolvedProductId,
-        product_name: item.cartProduct?.name || '',
-        product_image: item.cartProduct?.image || '',
-        product_price: Number(item.cartProduct?.price || 0),
-        quantity: item.quantity,
-        price: Number(item.cartProduct?.price || 0),
-      };
-    })
-  );
-
-  const { error: itemsError } = await withTimeout(supabase
-    .from('order_items')
-    .insert(orderItems),
-    10000,
-    'Order items save timed out'
-  );
-
-  if (itemsError) {
-    console.error('[checkoutService] Supabase order_items insert error:', itemsError);
-    throw itemsError;
-  }
-
-  // Shipment creation runs through a secure backend function. If the courier API
-  // is unavailable, the order remains confirmed and the failure is logged.
-  await ShipmentService.createShipmentForOrderSafely(orderData.id);
-
-  return orderData;
-};
-
-export const createCashOnDeliveryOrder = async ({
-  user,
-  cart,
-  totalAmount,
+  bogoBundle?: BogoBundleSelection | null,
+  couponCode?: string,
+  razorpayResponse?: RazorpayResponse
+) => postSecureCheckout<{ order: any }>('/api/checkout-order', {
+  paymentMethod,
   address,
-  clearCart,
-}: CheckoutParams) => {
-  if (!cart.length) {
-    throw new Error('Your cart is empty');
-  }
+  bogoBundle,
+  couponCode,
+  razorpayResponse,
+});
 
-  if (!address) {
-    throw new Error('Please select a delivery address');
-  }
-
-  const orderData = await saveOrderToSupabase(user, cart, totalAmount, address, {
-    paymentMethod: 'COD',
-    paymentStatus: 'Pending',
-    orderStatus: 'Confirmed',
-  });
-
+const afterOrderSaved = async (order: any, clearCart: () => Promise<void>) => {
+  // The API has already removed only the checked-out cart lines. Reloading here
+  // refreshes UI state without deleting products added in another tab.
   try {
     await clearCart();
   } catch (cartError) {
-    console.error('[checkoutService] COD order saved but cart clear failed:', getErrorMessage(cartError));
+    console.error('[checkoutService] Order saved but cart refresh failed:', getErrorMessage(cartError));
   }
-
   safeRemoveItem('shipping_address');
-  return orderData;
+  await ShipmentService.createShipmentForOrderSafely(order.id);
+  return order;
 };
 
-export const startRazorpayCheckout = async ({
-  user,
-  cart,
-  totalAmount,
-  address,
-  clearCart,
-}: CheckoutParams) => {
-  if (!cart.length) {
-    throw new Error('Your cart is empty');
-  }
+export const createCashOnDeliveryOrder = async ({ user, cart, address, clearCart, bogoBundle, couponCode }: CheckoutParams) => {
+  if (!user || !cart.length) throw new Error('Your cart is empty');
+  if (!address) throw new Error('Please select a delivery address');
+  const { order } = await finalizeCheckout('COD', address, bogoBundle, couponCode);
+  return afterOrderSaved(order, clearCart);
+};
 
-  if (!address) {
-    throw new Error('Please select a delivery address');
-  }
+export const startRazorpayCheckout = async ({ user, cart, address, clearCart, bogoBundle, couponCode }: CheckoutParams) => {
+  if (!user || !cart.length) throw new Error('Your cart is empty');
+  if (!address) throw new Error('Please select a delivery address');
 
   const isLoaded = await loadRazorpay();
-  if (!isLoaded || !window.Razorpay) {
-    throw new Error('Razorpay could not be loaded. Please try again.');
-  }
+  if (!isLoaded || !window.Razorpay) throw new Error('Razorpay could not be loaded. Please try again.');
 
-  const razorpayOrder = await createRazorpayOrder(totalAmount);
+  const { order: razorpayOrder } = await createRazorpayOrder(bogoBundle, couponCode);
   const razorpayKeyId = process.env.REACT_APP_RAZORPAY_KEY_ID;
-
-  if (!razorpayKeyId) {
-    throw new Error('Razorpay key is not configured');
-  }
+  if (!razorpayKeyId) throw new Error('Razorpay key is not configured');
 
   return new Promise<any>((resolve, reject) => {
     const options = {
@@ -227,22 +117,10 @@ export const startRazorpayCheckout = async ({
       name: 'MAY SECRET',
       description: 'Premium skincare products',
       order_id: razorpayOrder.id,
-      handler: async (response: any) => {
+      handler: async (response: RazorpayResponse) => {
         try {
-          await verifyPayment(response);
-          const orderData = await saveOrderToSupabase(user, cart, totalAmount, address, {
-            paymentMethod: 'Razorpay',
-            paymentStatus: 'Paid',
-            orderStatus: 'Confirmed',
-            razorpayResponse: response,
-          });
-          try {
-            await clearCart();
-          } catch (cartError) {
-            console.error('[checkoutService] Order saved but cart clear failed:', getErrorMessage(cartError));
-          }
-          safeRemoveItem('shipping_address');
-          resolve(orderData);
+          const { order } = await finalizeCheckout('Razorpay', address, bogoBundle, couponCode, response);
+          resolve(await afterOrderSaved(order, clearCart));
         } catch (error) {
           console.error('[checkoutService] Payment completed but checkout finalization failed:', getErrorMessage(error));
           reject(error);
@@ -253,18 +131,10 @@ export const startRazorpayCheckout = async ({
         email: address.emailAddress || user.email || '',
         contact: address.mobileNumber || '',
       },
-      notes: {
-        user_id: user.id,
-      },
-      theme: {
-        color: '#111827',
-      },
-      modal: {
-        ondismiss: () => reject(new Error('Payment cancelled')),
-      },
+      notes: { user_id: user.id },
+      theme: { color: '#111827' },
+      modal: { ondismiss: () => reject(new Error('Payment cancelled')) },
     };
-
-    const razorpay = new window.Razorpay(options);
-    razorpay.open();
+    new window.Razorpay(options).open();
   });
 };

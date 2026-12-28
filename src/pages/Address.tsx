@@ -61,6 +61,10 @@ interface AddressFormData {
 
 type PaymentMethod = 'online' | 'cod';
 
+// Keep the COD checkout flow intact, but do not offer it to customers for now.
+// Set this to true to show Cash on Delivery again.
+const SHOW_COD_PAYMENT_METHOD = false;
+
 const Address: React.FC = () => {
   const { user } = useAuth();
   const { cart, getCartTotal, reloadCart, bogoBundle, hasActiveBogoBundle, getCartItemPrice } = useCart();
@@ -369,30 +373,32 @@ const Address: React.FC = () => {
           </span>
         </label>
 
-        <label
-          className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors ${
-            paymentMethod === 'cod'
-              ? 'border-gray-900 bg-gray-50'
-              : 'border-gray-200 hover:border-gray-400'
-          }`}
-        >
-          <input
-            type="radio"
-            name="paymentMethod"
-            value="cod"
-            checked={paymentMethod === 'cod'}
-            onChange={() => setPaymentMethod('cod')}
-            className="mt-1 h-4 w-4 text-gray-900 focus:ring-gray-900"
-          />
-          <span>
-            <span className="block text-sm font-semibold text-gray-900">
-              Cash on Delivery (COD)
+        {SHOW_COD_PAYMENT_METHOD && (
+          <label
+            className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors ${
+              paymentMethod === 'cod'
+                ? 'border-gray-900 bg-gray-50'
+                : 'border-gray-200 hover:border-gray-400'
+            }`}
+          >
+            <input
+              type="radio"
+              name="paymentMethod"
+              value="cod"
+              checked={paymentMethod === 'cod'}
+              onChange={() => setPaymentMethod('cod')}
+              className="mt-1 h-4 w-4 text-gray-900 focus:ring-gray-900"
+            />
+            <span>
+              <span className="block text-sm font-semibold text-gray-900">
+                Cash on Delivery (COD)
+              </span>
+              <span className="block text-xs text-gray-600">
+                Pay in cash when your order is delivered.
+              </span>
             </span>
-            <span className="block text-xs text-gray-600">
-              Pay in cash when your order is delivered.
-            </span>
-          </span>
-        </label>
+          </label>
+        )}
       </div>
     </div>
   );

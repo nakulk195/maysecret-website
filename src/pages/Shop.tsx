@@ -13,6 +13,10 @@ import FloatingSocialButtons from '../components/FloatingSocialButtons';
 
 type SortOption = 'featured' | 'price-low' | 'price-high' | 'newest' | 'rating';
 
+// Keep these products in the catalogue for product pages and BOGO, but omit
+// them from the Shop listing temporarily. Remove an ID here to show it again.
+const TEMPORARILY_HIDDEN_SHOP_PRODUCT_IDS = new Set([1, 2, 3]);
+
 const Shop: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
@@ -30,9 +34,12 @@ const Shop: React.FC = () => {
   useEffect(() => {
     try {
       console.log('Loading products for shop page from local productData');
-      setProducts(localProducts);
-      setFilteredProducts(localProducts);
-      console.log('Shop products loaded:', localProducts);
+      const shopProducts = localProducts.filter(
+        product => !TEMPORARILY_HIDDEN_SHOP_PRODUCT_IDS.has(product.id)
+      );
+      setProducts(shopProducts);
+      setFilteredProducts(shopProducts);
+      console.log('Shop products loaded:', shopProducts);
     } catch (error) {
       console.error('Error loading products:', error);
       setProducts([]);
